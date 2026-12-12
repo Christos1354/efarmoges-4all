@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Οι εφαρμογές του Χρίστου</title>
+<!-- Οι εφαρμογές του Χρίστου — Christos S Magides — έκδοση 12-12-2026 20:15
+     Στο διαδίκτυο ανοίγει τις εφαρμογές από το Cloudflare.
+     Στο Mac (μέσα στο MyApps) ανοίγει τα αρχεία από τους φακέλους. -->
+<meta name="theme-color" content="#2a1f6b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Εφαρμογές">
+<style>
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh;
+    font-family:-apple-system, "Helvetica Neue", Arial, sans-serif;
+    background:linear-gradient(135deg, #1d2b64, #3a1c71);
+    background-attachment:fixed;
+    color:#fff; padding:26px 18px 50px;
+  }
+  h1 { text-align:center; font-size:clamp(32px, 7vw, 48px); margin:4px 0 8px; letter-spacing:1px; }
+  .ypotitlos { text-align:center; font-size:clamp(18px, 4.5vw, 23px); opacity:.9; margin-bottom:18px; }
+  .anazitisi { display:block; width:100%; max-width:560px; margin:0 auto 10px; font-size:22px;
+    padding:14px 18px; border-radius:16px; border:0; outline:none; }
+  .anazitisi:focus { box-shadow:0 0 0 4px #ffd54f; }
+  h2 { font-size:clamp(24px, 5.5vw, 30px); margin:32px 0 14px; border-left:8px solid #ffd54f; padding:4px 14px; }
+  .plegma { display:grid; gap:16px; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); }
+  .kelli { display:flex; flex-direction:column; }
+  a.koumpi {
+    display:flex; align-items:center; gap:16px;
+    min-height:104px; padding:16px 18px; border-radius:22px;
+    text-decoration:none; color:#fff; font-size:25px; font-weight:700;
+    line-height:1.2; box-shadow:0 6px 18px rgba(0,0,0,.35);
+    transition:transform .12s, box-shadow .12s;
+  }
+  a.koumpi:hover, a.koumpi:focus { transform:scale(1.03); box-shadow:0 10px 26px rgba(0,0,0,.5); outline:4px solid #fff; }
+  .eikona { font-size:50px; flex:0 0 auto; }
+  .mikro { display:block; font-size:17px; font-weight:400; opacity:.95; margin-top:4px; }
+  .dikto { display:inline-block; align-self:flex-start; margin-top:7px; font-size:17px; color:#fff;
+    background:rgba(0,0,0,.35); padding:5px 12px; border-radius:10px; text-decoration:none; }
+  .dikto:hover { background:rgba(0,0,0,.6); }
+  .mono-mac { opacity:.55; }
+  .c1{background:linear-gradient(135deg,#f7971e,#ffd200);color:#3b2500}
+  .c2{background:linear-gradient(135deg,#8e2de2,#4a00e0)}
+  .c3{background:linear-gradient(135deg,#11998e,#38ef7d);color:#03301f}
+  .c4{background:linear-gradient(135deg,#ee0979,#ff6a00)}
+  .c5{background:linear-gradient(135deg,#2193b0,#6dd5ed);color:#04293a}
+  .c6{background:linear-gradient(135deg,#c31432,#240b36)}
+  .c7{background:linear-gradient(135deg,#f953c6,#b91d73)}
+  .c8{background:linear-gradient(135deg,#00b09b,#96c93d);color:#062b12}
+  .c9{background:linear-gradient(135deg,#ff512f,#dd2476)}
+  .c10{background:linear-gradient(135deg,#4776e6,#8e54e9)}
+  .tipota { text-align:center; font-size:22px; margin-top:30px; display:none; }
+  footer { text-align:center; margin-top:40px; font-size:15px; opacity:.6; }
+</style>
+</head>
+<body>
+<h1>🌟 ΟΙ ΕΦΑΡΜΟΓΕΣ ΜΟΥ</h1>
+<div class="ypotitlos" id="ypotitlos">Πάτα ένα κουμπί και η εφαρμογή ανοίγει</div>
+<input class="anazitisi" id="anazitisi" type="search" placeholder="🔍 Βρες μια εφαρμογή…" autocomplete="off">
+
+<div id="periexomeno"></div>
+<div class="tipota" id="tipota">Δεν βρέθηκε εφαρμογή με αυτό το όνομα.</div>
+
+<footer>Οι εφαρμογές μου · έκδοση 12-12-2026 20:15</footer>
+
+<script>
+/* Κάθε εφαρμογή:
+   [εικονίδιο, όνομα, μικρή περιγραφή, διεύθυνση στο διαδίκτυο ("" αν δεν έχει), αρχείο μέσα στο MyApps, χρώμα]
+   Για νέα εφαρμογή αρκεί να προστεθεί μία γραμμή εδώ. */
+var OMADES = [
+  ["🕯 Πνευματικά", [
+    ["🌍","Innerlife 4all","με όλες τις θρησκείες","https://innerlife-4all.pages.dev","innerlife1111/index.html?4all","c2"],
+    ["⛪","Innerlife","η εκκλησία","https://innerlife1111.pages.dev","innerlife1111/index.html","c6"],
+    ["🪞","Αυτογνωσία","","https://aftognosia-4all.pages.dev","aftognosia-4all/index.html","c10"],
+    ["🌱","Αυτοεξέλιξη","365 ημέρες","https://aftoexelixi-4all.pages.dev","aftoexelixi-4all/index.html","c3"],
+    ["🦉","Σοφοί","","https://sofoi-4all.pages.dev","sofoi-4all/index.html","c1"],
+    ["🌏","Σοφία του Κόσμου","παροιμίες, ανάσα, παιχνίδια","","sofia tou kosmou/index.html","c5"]
+  ]],
+  ["🎵 Μουσική", [
+    ["🎼","Οκτώηχος","βυζαντινή μουσική","https://oktoichos.pages.dev","oktoichos/index.html","c9"],
+    ["🎚","Διαστήματα","ισοκράτης","https://isokrati-4all.pages.dev","isokratis-4all/index.html","c10"],
+    ["🎸","Συγχορδίες","","https://chords-4all.pages.dev","chords/index.html","c4"]
+  ]],
+  ["💚 Υγεία και καθημερινή ζωή", [
+    ["☀️","Καλή Μέρα μου","","https://kalimera-4all.pages.dev","kalimera-mou/index.html","c1"],
+    ["🍎","Το Πρόγραμμά μας","για τους δυο μας","https://programma-mas.pages.dev","programma-mas/index.html","c3"],
+    ["💖","Self-care","αυτοπεποίθηση","https://self-care-4all.pages.dev","self-care-4all/index.html","c7"],
+    ["🩺","Υγεία","","https://ygeia-4all.pages.dev","Ygeia-4all/index.html","c8"],
+    ["🧍","Χάρτης Σώματος","","","Χάρτης Σώματος/Χάρτης Σώματος.html","c5"],
+    ["🛡","Φύλακας Απατών","","https://fylakas.pages.dev","fylakas/index.html","c6"],
+    ["🚀","Έτοιμος για τη Ζωή","Ready for Life","https://life-4all.pages.dev","life-4all/index.html","c10"],
+    ["📖","Μια ζωή, μια ιστορία","η ιστορία της ζωής μας","https://mia-zoi-4all.pages.dev","mia-zoi-4all/index.html","c9"],
+    ["🔍","Αλήθεια ή AI;","τι είναι αληθινό","https://alitheia-4all.pages.dev","alitheia-4all/index.html","c2"]
+  ]],
+  ["📚 Μάθηση και ειδήσεις", [
+    ["🇬🇧","Αγγλικά σε 5 λεπτά","","https://english-4all.pages.dev","english-4all/index.html","c2"],
+    ["📰","Ειδήσεις","","https://news-4all.pages.dev","News/index.html","c9"]
+  ]],
+  ["🎲 Παιχνίδια", [
+    ["🧠","Μνήμη και Σοφία","","https://mnimi-sofia.pages.dev","mnimi-sofia/index.html","c4"],
+    ["👴","Παίζω με τον Παππού","","https://paizo-me-ton-pappou-4all.pages.dev","Paizo-me-ton-pappou/index.html","c1"],
+    ["⭐","Παιχνιδόκοσμος","παιχνίδια για 3–12 ετών","https://paixnidokosmos.pages.dev","Paixnidokosmos/index.html","c7"],
+    ["🎨","Μικρός Ζωγράφος","","","Μικρός Ζωγράφος/index.html","c8"]
+  ]],
+  ["🧰 Εργαλεία", [
+    ["🏡","Η Αυλή μας","το παζάρι της παρέας","https://avli-mas.pages.dev","avli-mas/index.html","c3"],
+    ["🔳","Κωδικοί QR","","https://qr-4all.pages.dev","QR-4all/index.html","c10"],
+    ["📸","Φωτογραφίες","Flip Album και καθαρισμός","https://photo-cleanup-christos.pages.dev","photo-cleanup-4all/index.html","c5"]
+  ]]
+];
+
+/* Στο Mac η σελίδα ανοίγει ως αρχείο (file://) μέσα στο MyApps/efarmoges-4all,
+   οπότε οι εφαρμογές βρίσκονται έναν φάκελο πιο πάνω. */
+var STO_MAC = location.protocol === "file:";
+
+function diadromi(p){
+  var q = "", i = p.indexOf("?");
+  if (i >= 0) { q = p.slice(i); p = p.slice(0, i); }
+  return "../" + p.split("/").map(encodeURIComponent).join("/") + q;
+}
+function katharo(s){ /* χωρίς τόνους και κεφαλαία, για την αναζήτηση */
+  return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ς/g, "σ");
+}
+
+var html = "";
+OMADES.forEach(function(om){
+  var kommati = "";
+  om[1].forEach(function(e){
+    var dikto = e[3], topiko = e[4];
+    if (!STO_MAC && !dikto) return;          /* στο κινητό: μόνο όσες είναι στο διαδίκτυο */
+    var href = STO_MAC ? diadromi(topiko) : dikto;
+    var mikro = e[2] ? "<span class='mikro'>" + e[2] + "</span>" : "";
+    var lekseis = katharo(e[1] + " " + e[2]);
+    kommati += "<div class='kelli' data-l='" + lekseis.replace(/'/g, "") + "'>" +
+      "<a class='koumpi " + e[5] + "' href='" + href + "' target='_blank' rel='noopener'>" +
+      "<span class='eikona'>" + e[0] + "</span><span>" + e[1] + mikro + "</span></a>";
+    if (STO_MAC) {
+      kommati += dikto
+        ? "<a class='dikto' href='" + dikto + "' target='_blank' rel='noopener'>🌐 Από το διαδίκτυο</a>"
+        : "<span class='dikto mono-mac'>💻 Μόνο στο Mac</span>";
+    }
+    kommati += "</div>";
+  });
+  if (kommati) html += "<section><h2>" + om[0] + "</h2><div class='plegma'>" + kommati + "</div></section>";
+});
+document.getElementById("periexomeno").innerHTML = html;
+if (STO_MAC) document.getElementById("ypotitlos").textContent = "Πάτα ένα κουμπί και η εφαρμογή ανοίγει από τον φάκελο MyApps";
+
+document.getElementById("anazitisi").addEventListener("input", function(){
+  var z = katharo(this.value.trim()), vrethike = 0;
+  document.querySelectorAll("section").forEach(function(s){
+    var orata = 0;
+    s.querySelectorAll(".kelli").forEach(function(k){
+      var nai = !z || k.getAttribute("data-l").indexOf(z) >= 0;
+      k.style.display = nai ? "" : "none";
+      if (nai) orata++;
+    });
+    s.style.display = orata ? "" : "none";
+    vrethike += orata;
+  });
+  document.getElementById("tipota").style.display = vrethike ? "none" : "block";
+});
+</script>
+<script src="https://cdn.jsdelivr.net/gh/Christos1354/ypografi@main/ypografi.js" defer></script>
+</body>
+</html>
