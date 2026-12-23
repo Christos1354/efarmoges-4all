@@ -1,0 +1,5 @@
+/louketa*
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src https://avli-mas.pages.dev; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
