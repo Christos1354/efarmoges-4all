@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Τα λουκέτα μου</title>
+<!-- Τα λουκέτα μου — έκδοση 23-12-2026 -->
+<meta name="theme-color" content="#1b2340">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Λουκέτα">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#1b2340;color:#fff;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;padding:20px 12px 50px}
+main{max-width:640px;margin:0 auto}
+h1{text-align:center;font-size:32px;margin:4px 0 6px}
+p{text-align:center;font-size:20px;line-height:1.4;margin:0 0 16px;color:#dfe4f5}
+.g{display:flex;align-items:center;gap:10px;background:#2a3560;border-radius:18px;padding:10px 10px 10px 14px;margin-bottom:10px}
+.o{flex:1;min-width:0;font-size:21px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.g button{flex:0 0 146px;min-height:62px;border:0;border-radius:15px;font:inherit;font-size:17px;font-weight:800;color:#fff;cursor:pointer;line-height:1.2}
+.g button b{display:block;font-size:24px;line-height:1.1}
+.a{background:#1c8a47}.k{background:#c62f2f}
+button:disabled{opacity:.5}
+button:focus-visible{outline:4px solid #ffd54f}
+#m{position:fixed;left:12px;right:12px;bottom:14px;margin:auto;max-width:600px;background:#ffd54f;color:#1b2340;font-size:20px;font-weight:700;text-align:center;padding:14px;border-radius:16px;display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>🔒 Τα λουκέτα μου</h1>
+<p id="p">Πάτα το κουμπί για να κλειδώσει. Πάτα το ξανά για να ανοίξει.</p>
+<div id="l"></div>
+</main>
+<div id="m" role="status"></div>
+<script>
+(function(){
+var API="https://avli-mas.pages.dev/api/louketo";
+var E=[["🌍", "InnerLife 4all"], ["⛪", "InnerLife"], ["🚪", "InnerLight 4all"], ["🪞", "Αυτογνωσία"], ["🌱", "Αυτοεξέλιξη"], ["🦉", "Σοφοί"], ["🌏", "Σοφία του Κόσμου"], ["🎼", "Οκτώηχος"], ["🎚", "Διαστήματα"], ["🎸", "Συγχορδίες"], ["🎶", "Μαθαίνω κιθάρα"], ["☀️", "Καλή Μέρα μου"], ["🌞", "Το Πρόγραμμά μας"], ["🏡", "Η Αυλή μας"], ["📰", "Παγκόσμιος Παλμός"], ["🩺", "Υγεία"], ["💪", "Self-care"], ["🧭", "Έτοιμος για τη Ζωή"], ["📖", "Μια ζωή, μια ιστορία"], ["🛡", "Φύλακας"], ["🔍", "Αλήθεια ή AI"], ["🔳", "Κωδικοί QR"], ["🖼", "Φωτογραφίες"], ["🇬🇧", "Αγγλικά σε 5 λεπτά"], ["📘", "Μαθήματα Αγγλικών (παλιά έκδοση)"], ["🧠", "Μνήμη και Σοφία"], ["👴", "Παίζω με τον Παππού"], ["🎈", "Παιχνιδόκοσμος"], ["🎨", "Μικρός Ζωγράφος"], ["🌟", "Οι εφαρμογές του Χρίστου"]];
+var $=function(i){return document.getElementById(i)},key="",kat={},B={},tm;
+/* Το προσωπικό κλειδί έρχεται από τον σύνδεσμο και μένει στη συσκευή */
+key=location.hash.replace(/^#/,"");
+try{ if(key) localStorage.setItem("louketa-kleidi",key); else key=localStorage.getItem("louketa-kleidi")||""; }catch(e){}
+function mes(t){ $("m").textContent=t; $("m").style.display="block"; clearTimeout(tm); tm=setTimeout(function(){$("m").style.display="none"},4500); }
+if(!key){ $("p").textContent="Αυτή η σελίδα ανοίγει μόνο με τον προσωπικό σύνδεσμο του Χρίστου."; return; }
+function zografise(n){ var b=B[n],k=!!kat[n]; b.className=k?"k":"a"; b.innerHTML=k?"<b>🔒</b>ΚΛΕΙΔΩΜΕΝΗ":"<b>🔓</b>ΑΝΟΙΧΤΗ"; b.setAttribute("aria-label",n+(k?": κλειδωμένη, πάτα για να ανοίξει":": ανοιχτή, πάτα για να κλειδώσει")); }
+E.forEach(function(x){ var n=x[1],g=document.createElement("div"),o=document.createElement("div"),b=document.createElement("button");
+  g.className="g";o.className="o";o.textContent=x[0]+" "+n;b.type="button";b.textContent="…";b.disabled=true;B[n]=b;g.appendChild(o);g.appendChild(b);$("l").appendChild(g);
+  b.onclick=function(){ var on=!kat[n]; b.disabled=true;
+    fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key:key,app:n,on:on})})
+    .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw j.error; return j; }); })
+    .then(function(j){ kat[n]=j[n]; zografise(n); mes(on?"🔒 Κλείδωσε: "+n:"🔓 Άνοιξε: "+n); })
+    .catch(function(e){ mes(e==="key"?"Ο σύνδεσμος δεν είναι σωστός. Άνοιξε ξανά τον προσωπικό σου σύνδεσμο.":"Δεν έγινε. Έλεγξε το ίντερνετ και δοκίμασε ξανά."); })
+    .then(function(){ b.disabled=false; });
+  }; });
+function fere(){ fetch(API,{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ kat=j; E.forEach(function(x){ zografise(x[1]); B[x[1]].disabled=false; }); }).catch(function(){ mes("Δεν μπορώ να δω τα λουκέτα τώρα. Έλεγξε το ίντερνετ."); }); }
+fere(); document.addEventListener("visibilitychange",function(){ if(!document.hidden) fere(); });
+})();
+</script>
+</body>
+</html>
