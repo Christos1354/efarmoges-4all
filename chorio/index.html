@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Το Χωριό · Τι χρειάζεσαι σήμερα;</title>
-<!-- Το Χωριό · έκδοση 25-12-2026 (1η). Κάθε σπίτι είναι μια ανάγκη και σε πάει στη σωστή εφαρμογή. -->
-<meta name="description" content="Ένα χωριό με αναμμένα παράθυρα. Πες τι χρειάζεσαι σήμερα και η σωστή πόρτα ανοίγει. Δωρεάν, χωρίς εγγραφή.">
+<title>Παράθυρο για όλους · Τι χρειάζεσαι σήμερα;</title>
+<!-- Παράθυρο για όλους · έκδοση 25-12-2026 (2η). Κάθε χώρος είναι μια ανάγκη· το παράθυρό του ανοίγει στη σωστή εφαρμογή. -->
+<meta name="description" content="Διάλεξε τον χώρο σου και το παράθυρο ανοίγει στον όμορφο κόσμο μας. Δωρεάν, χωρίς εγγραφή.">
 <meta name="theme-color" content="#0E1B3D">
 <meta name="author" content="Χρίστος">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Το Χωριό">
+<meta name="apple-mobile-web-app-title" content="Παράθυρο">
 <style>
 @font-face{font-family:Vk;font-weight:700;font-display:swap;src:url(vollkorn-greek-700-normal.woff2) format("woff2");unicode-range:U+0370-03FF,U+1F00-1FFF}
 @font-face{font-family:Vk;font-weight:700;font-display:swap;src:url(vollkorn-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
@@ -36,7 +36,7 @@ body.dysi #fos{background:#FFDF8E;top:190px}
 .top button{min-height:46px;padding:0 16px;border-radius:23px;border:0;background:rgba(8,16,44,.5);color:#fff;font-weight:700;font-size:17px}
 header{position:relative;z-index:2;max-width:1080px;margin:auto;padding:18px 18px 10px}
 h1{font-size:clamp(38px,10.4vw,70px);line-height:1.03;max-width:8.5em}
-header p{margin:10px 0 0;font-size:20px;max-width:24em}
+header p{margin:10px 0 0;font-size:22px;font-weight:600;line-height:1.3;max-width:16em}
 #ora{display:inline-block;margin-top:12px;border:0;background:var(--ink);color:var(--s1);font-weight:700;border-radius:16px;padding:11px 16px;text-align:left;text-decoration:none}
 #chorio{position:relative;z-index:1;max-width:1080px;margin:auto;padding:8px 8px 30px;display:grid;grid-template-columns:1fr 1fr;column-gap:4px}
 .lofos{position:absolute;left:-60vw;right:-60vw;pointer-events:none}
@@ -71,18 +71,29 @@ footer a{color:#fff;display:inline-block;padding:8px 0}
 .gr i{font-style:normal;font-size:35px;flex:none;width:42px;text-align:center}
 .gr b{display:block;font-size:20.5px;line-height:1.22}
 .gr small{display:block;font-size:17px;color:#46506C;margin-top:3px;line-height:1.3}
-#dom{position:fixed;inset:0;z-index:20;overflow:auto;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s;background:var(--c,#A6432F);color:#fff;-webkit-overflow-scrolling:touch}
+#dom{position:fixed;inset:0;z-index:20;overflow:auto;visibility:hidden;opacity:0;transition:opacity .22s,visibility .22s;background:var(--c,#A6432F);color:#fff;-webkit-overflow-scrolling:touch}
 #dom.on{visibility:visible;opacity:1}
 #dom .m{max-width:680px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px 50px;position:relative}
 #dom .piso{min-height:52px;border:0;border-radius:26px;background:rgba(0,0,0,.32);color:#fff;font-weight:700;padding:0 20px}
 #dom h2{font-size:clamp(34px,9vw,50px);line-height:1.06;margin:20px 0 4px}
 #dom p{margin:6px 0 0;font-size:20px}
 #dom h3{font-size:22px;margin:30px 0 0}
-.tzaki{position:absolute;right:10px;top:8px;width:104px;height:104px;pointer-events:none}
-.floga{transform-origin:52px 84px;animation:floga 1.1s ease-in-out infinite alternate}
-@keyframes floga{to{transform:scale(1.07,.9) skewX(3deg)}}
+.kosm{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.kosm svg{position:absolute;left:0;bottom:0;width:100%;height:58%}
+.kosm .il{position:absolute;border-radius:50%}
+.poul{animation:poul 26s linear infinite}@keyframes poul{from{transform:translateX(-260px)}to{transform:translateX(620px)}}
+.plei{animation:plei 5s ease-in-out infinite alternate}@keyframes plei{to{transform:translateY(-9px)}}
+#dom.sk{color:#0F2A40}#dom.sk .piso{background:rgba(12,34,58,.82)}
+.fyla{position:fixed;inset:0;z-index:5;perspective:1300px;pointer-events:none;overflow:hidden}
+.fyla b{position:absolute;top:0;bottom:0;width:50.2%;background:repeating-linear-gradient(180deg,rgba(255,255,255,.17) 0 3px,rgba(0,0,0,0) 3px 21px,rgba(0,0,0,.3) 21px 26px),var(--f);box-shadow:inset 0 0 0 15px var(--f),inset 0 0 0 18px rgba(0,0,0,.35),inset 0 0 60px rgba(0,0,0,.25)}
+.fyla b:first-child{left:0;transform-origin:left;animation:ar 1.25s .12s cubic-bezier(.5,0,.25,1) forwards}
+.fyla b:last-child{right:0;transform-origin:right;animation:de 1.25s .12s cubic-bezier(.5,0,.25,1) forwards}
+.fyla b::after{content:"";position:absolute;top:50%;width:15px;height:58px;border-radius:9px;background:#E9C46A;box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.fyla b:first-child::after{right:24px}.fyla b:last-child::after{left:24px}
+@keyframes ar{to{transform:rotateY(-104deg)}}@keyframes de{to{transform:rotateY(104deg)}}
+#dom.neo .m{animation:erx .5s 1.35s both}#dom.neo.s0 .m{animation-delay:.75s}@keyframes erx{from{opacity:0;transform:translateY(22px)}}
 @media(min-width:760px){#chorio{grid-template-columns:repeat(4,1fr);column-gap:10px;padding-top:0}.spiti span{font-size:21px}header{padding-top:26px}#fos{width:104px;height:104px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fyla{display:none}}
 </style>
 </head>
 <body>
@@ -179,8 +190,8 @@ const S=[
  ['mnimi','',['Για το μυαλό μου','For my mind'],['Παιχνίδια μνήμης','Memory games'],'μνημη μυαλο ξεχνα memory brain forget'],
  ['kosmos','',['Κάτι να χαμογελάσω','Something to make me smile'],['Ήρεμα παιχνίδια και αστεία','Gentle games and jokes'],'γελι αστει χαμογ βαριεμαι smile joke laugh bored']]]
 ];
-const L={el:{t1:'Τι χρειάζεσαι σήμερα;',t2:'Διάλεξε ένα σπίτι. Η πόρτα είναι ανοιχτή.',t3:'Ή πες το με δικά σου λόγια',ph:'π.χ. δεν κοιμάμαι, βαριέμαι',t4:'Δεν αντέχω άλλο<small>Άνθρωποι που σε ακούν τώρα</small>',tyxi:'🎲 Διάλεξε εσύ για μένα',st:'💌 Στείλ’ το σε φίλο',ola:'🏘️ Όλες οι πόρτες',gl:'English',pi:'← Πίσω στο χωριό',t5:'Όλα δωρεάν. Ό,τι γράφεις εδώ δεν φεύγει από τη συσκευή σου.',gr:'✏ Γράψε μου',no:'Δεν το βρήκα με αυτά τα λόγια. Δοκίμασε μία μόνο λέξη ή διάλεξε ένα σπίτι.',olat:'Όλες οι πόρτες',cp:'Αντιγράφηκε',msg:'Ένα χωριό με αναμμένα παράθυρα. Διάλεξε τι χρειάζεσαι σήμερα:',kr:'Σκέφτεσαι να κάνεις κακό στον εαυτό σου;',krs:'Μην μείνεις μόνος με αυτό. Πάτησε εδώ τώρα.',tyt:'Για σένα, σήμερα',tyn:'Άλλο ένα',kl:'Αυτό το σπίτι ετοιμάζεται. Δοκίμασε ένα άλλο.'},
-en:{t1:'What do you need today?',t2:'Choose a house. The door is open.',t3:'Or say it in your own words',ph:'e.g. I can’t sleep, I’m bored',t4:'I can’t take any more<small>People who will listen now</small>',tyxi:'🎲 Choose for me',st:'💌 Send to a friend',ola:'🏘️ All doors',gl:'Ελληνικά',pi:'← Back to the village',t5:'All free. What you write here never leaves your device.',gr:'✏ Write to me',no:'I could not find that. Try a single word, or choose a house.',olat:'All doors',cp:'Copied',msg:'A village with lit windows. Choose what you need today:',kr:'Are you thinking of harming yourself?',krs:'Don’t stay alone with this. Tap here now.',tyt:'For you, today',tyn:'Another one',kl:'This house is being prepared. Try another.'}};
+const L={el:{t1:'Παράθυρο για όλους',t2:'Τι χρειάζεσαι σήμερα; Διάλεξε τον χώρο σου.',t3:'Ή πες το με δικά σου λόγια',ph:'π.χ. δεν κοιμάμαι, βαριέμαι',t4:'Δεν αντέχω άλλο<small>Άνθρωποι που σε ακούν τώρα</small>',tyxi:'🎲 Διάλεξε εσύ για μένα',st:'💌 Στείλ’ το σε φίλο',ola:'🪟 Όλα τα παράθυρα',gl:'English',pi:'← Πίσω',t5:'Όλα δωρεάν. Ό,τι γράφεις εδώ δεν φεύγει από τη συσκευή σου.',gr:'✏ Γράψε μου',no:'Δεν το βρήκα με αυτά τα λόγια. Δοκίμασε μία μόνο λέξη ή διάλεξε τον χώρο σου.',olat:'Όλα τα παράθυρα',cp:'Αντιγράφηκε',msg:'Ένα παράθυρο για όλους, ανοιχτό στον όμορφο κόσμο μας. Διάλεξε τι χρειάζεσαι σήμερα:',kr:'Σκέφτεσαι να κάνεις κακό στον εαυτό σου;',krs:'Μην μείνεις μόνος με αυτό. Πάτησε εδώ τώρα.',tyt:'Για σένα, σήμερα',tyn:'Άλλο ένα',kl:'Αυτός ο χώρος ετοιμάζεται. Δοκίμασε έναν άλλον.'},
+en:{t1:'A Window for All',t2:'What do you need today? Choose your space.',t3:'Or say it in your own words',ph:'e.g. I can’t sleep, I’m bored',t4:'I can’t take any more<small>People who will listen now</small>',tyxi:'🎲 Choose for me',st:'💌 Send to a friend',ola:'🪟 All windows',gl:'Ελληνικά',pi:'← Back',t5:'All free. What you write here never leaves your device.',gr:'✏ Write to me',no:'I could not find that. Try a single word, or choose your space.',olat:'All windows',cp:'Copied',msg:'A window for all, open to our beautiful world. Choose what you need today:',kr:'Are you thinking of harming yourself?',krs:'Don’t stay alone with this. Tap here now.',tyt:'For you, today',tyn:'Another one',kl:'This space is being prepared. Try another.'}};
 const $=i=>document.getElementById(i),mn={get(k){try{return localStorage.getItem('ch_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('ch_'+k,v)}catch(e){}}};
 let G=mn.get('gl')||'el'; /* 25-12-2026: ανοίγει πρώτα στα ελληνικά για όλους */
 const g=a=>a[G==='el'?0:1],name=k=>G==='en'&&EN[k]||A[k][1];
@@ -195,7 +206,8 @@ const KIND=['αυτοκτον','να πεθανω','να μη ζω','να μην
 /* ===== ΣΧΕΔΙΟ ΣΠΙΤΙΟΥ ===== */
 const mix=(h,p)=>'#'+[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16);return Math.round(p<0?v*(1+p):v+(255-v)*p).toString(16).padStart(2,'0')}).join('');
 const now=new Date(),GIORTI=(now.getMonth()===11&&now.getDate()>=8)||(now.getMonth()===0&&now.getDate()<=7);
-function win(x,y,w,h){return `<rect class="lampsi" x="${x-6}" y="${y-6}" width="${w+12}" height="${h+12}" rx="9" fill="#FFC94F" opacity=".3" style="opacity:calc(var(--glow)*.32)"/><rect class="fws" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/><path d="M${x+w/2} ${y}v${h}M${x} ${y+h/2}h${w}" stroke="#4A2F1E" stroke-width="2.4"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="none" stroke="#4A2F1E" stroke-width="3"/><path d="M${x-3} ${y+h+3}h${w+6}" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>`}
+function win(x,y,w,h,f){return `<g fill="${f}" stroke="#2C1B12" stroke-width="1.6"><rect x="${x-12}" y="${y-1}" width="11" height="${h+2}" rx="2"/><rect x="${x+w+1}" y="${y-1}" width="11" height="${h+2}" rx="2"/></g><path d="${[5,10,15,20,25].map(k=>`M${x-10} ${y+k}h7M${x+w+3} ${y+k}h7`).join('')}" stroke="#2C1B12" stroke-width="1.3" opacity=".55"/><rect class="lampsi" x="${x-6}" y="${y-6}" width="${w+12}" height="${h+12}" rx="9" fill="#FFC94F" opacity=".3" style="opacity:calc(var(--glow)*.32)"/><rect class="fws" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/><path d="M${x+w/2} ${y}v${h}M${x} ${y+h/2}h${w}" stroke="#4A2F1E" stroke-width="2.4"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="none" stroke="#4A2F1E" stroke-width="3"/><path d="M${x-3} ${y+h+3}h${w+6}" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>`}
+const FY=['#F2EDE2','#3E8E9E','#E9B949','#2F6E8E','#F2C14E','#5FA37A','#F2EDE2','#FFD98A'];
 function house(c,k,i){
  const d=mix(c,-.28),l=mix(c,.14),r='#A94F33',rd='#7E3522';let roof='',x0=16,x1=164,smoke='',gx=[];
  if(k==='dir'){roof=`<path d="M6 50L90 8 174 50Z" fill="${r}"/><path d="M90 8L174 50H130Z" fill="${rd}" opacity=".55"/><path d="M4 50h172" stroke="${rd}" stroke-width="7" stroke-linecap="round"/><circle cx="90" cy="33" r="7" class="fws"/><circle cx="90" cy="33" r="7" fill="none" stroke="#4A2F1E" stroke-width="2.5"/><rect x="126" y="6" width="17" height="30" fill="${d}"/><rect x="123" y="3" width="23" height="6" rx="2" fill="${rd}"/>`;smoke=[134,0]}
@@ -205,7 +217,7 @@ function house(c,k,i){
  const bulbs=GIORTI?`<path d="M14 54Q52 63 90 54T166 54" stroke="#2C2C34" stroke-width="1.6" fill="none"/>`+[22,40,58,76,94,112,130,148].map((x,j)=>`<circle class="lamp" cx="${x}" cy="${57+Math.sin(x/12)*2}" r="3.6" fill="${['#FF5A4F','#FFD84D','#5BE08B','#6CC5FF'][j%4]}"/>`).join(''):'';
  return `<svg viewBox="0 0 180 168" aria-hidden="true">${smoke?`<g class="kapnos" fill="#fff">${('<circle cx="'+smoke[0]+'" cy="'+smoke[1]+'" r="5"/>').repeat(3)}</g>`:''}
  <path d="M${x0} 50H${x1}V168H${x0}Z" fill="${c}"/><path d="M${x1-22} 50h22V168h-22Z" fill="${d}" opacity=".45"/>${roof}
- ${win(28,112,28,30)}${win(124,112,28,30)}
+ ${win(29,112,28,30,FY[i])}${win(123,112,28,30,FY[i])}
  <path class="lampsi" d="M70 168L50 178H130L110 168Z" fill="#FFC94F" opacity=".5"/><path d="M70 168V124a20 20 0 0 1 40 0v44Z" fill="#4A2F1E"/><path d="M75 168V125a15 15 0 0 1 30 0v43Z" fill="${i%2?'#2F6E8E':'#7A2E2A'}"/><path d="M90 111V168" stroke="#4A2F1E" stroke-width="2"/><circle cx="98" cy="142" r="2.6" fill="#FFD071"/>
  <circle class="lamp" cx="90" cy="101" r="0"/>${bulbs}
  <g><rect x="21" y="158" width="13" height="10" rx="2" fill="#B9623E"/><circle cx="27" cy="153" r="8" fill="#4F9A5B"/><circle cx="24" cy="150" r="2.6" fill="#FF8FB3"/><circle cx="31" cy="152" r="2.6" fill="#fff"/></g>
@@ -226,17 +238,35 @@ function lofoi(){
 function stars(){const c=$('asteria'),w=c.width=innerWidth,h=c.height=420,x=c.getContext('2d');let s=7;const rn=()=>(s=(s*16807)%2147483647)/2147483647;x.fillStyle='#FFF7DE';for(let i=0;i<Math.min(170,w/4);i++){const r=rn()*1.5+.4;x.globalAlpha=.35+rn()*.65;x.beginPath();x.arc(rn()*w,Math.pow(rn(),1.4)*h,r,0,7);x.fill()}}
 const IK={'n-panikos':'⚡','n-agxos':'🌊','e-anasa':'🌬️','n-aypnia':'🌙','n-thymos':'🔥','filos':'🤝','n-kourasi':'🪫','t-penthos':'🕊️','themata':'🌧️','doctor':'📋','exams':'🧪','money':'💶','rights':'⚖️'};
 const row=o=>{const k=o[0];return `<a class="gr" href="${A[k][2]}${o[1]?'#'+o[1]:''}"><i>${IK[o[1]]||A[k][0]}</i><span><b>${g(o[2])}</b><small>${g(o[3])}. <span style="display:inline-block">→ ${name(k)}</span></small></span></a>`.replace('?.','?')};
-const TZ='<svg class="tzaki" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="58" r="44" fill="#FFC94F" opacity=".22"/><g class="floga"><path d="M52 18C60 38 80 44 74 68 71 82 62 86 52 86S33 82 30 68C27 52 42 48 52 18Z" fill="#FF8A2B"/><path d="M53 42c4 12 14 16 11 29-2 9-7 13-12 13s-12-4-13-13c-1-9 9-13 14-29Z" fill="#FFD65A"/></g><path d="M24 90L80 82M24 82L80 90" stroke="#5A3520" stroke-width="8" stroke-linecap="round"/></svg>';
+/* ===== Ο ΚΟΣΜΟΣ ΕΞΩ: [ουρανός, σκούρα γράμματα;, ήλιος ή φεγγάρι, τοπίο 800x420] ===== */
+const pl=(x,y,k)=>`<path d="M${x} ${y}q${7*k} ${-8*k} ${14*k} 0q${7*k} ${-8*k} ${14*k} 0" fill="none" stroke="#24384F" stroke-width="${2.6*k}" stroke-linecap="round"/>`;
+const POUL='<g class="poul">'+pl(300,70,1)+pl(345,52,.8)+pl(262,46,.7)+'</g>';
+const vouna=(c,y,a)=>`<path d="M0 ${y+30}L110 ${y-a} 190 ${y} 300 ${y-a*1.5} 420 ${y+6} 520 ${y-a*1.2} 640 ${y+4} 730 ${y-a*.7} 800 ${y+20}V420H0Z" fill="${c}"/>`;
+const lof=(c,y,d)=>`<path d="M0 ${y}Q200 ${y-d} 400 ${y}T800 ${y-d*.4}V420H0Z" fill="${c}"/>`;
+const thal=(a,b,y)=>`<path d="M0 ${y}H800V420H0Z" fill="${a}"/>`+[24,60,104,150].map((k,i)=>`<path d="M${(i%2)*90} ${y+k}q60 -9 120 0t120 0 120 0 120 0 120 0 120 0" stroke="${b}" stroke-width="3" fill="none" opacity=".5"/>`).join('');
+const anthi=(cs,y)=>{let o='',q=5;const n=()=>(q=(q*16807)%2147483647)/2147483647;for(let i=0;i<95;i++){const x=n()*800,k=y+n()*(410-y),z=2.5+(k-y)/38;o+=`<path d="M${x} ${k}v${z*3}" stroke="#2F6B3C" stroke-width="1.6"/><circle cx="${x}" cy="${k}" r="${z}" fill="${cs[i%cs.length]}"/>`}return o};
+const dentro=(x,y,k,c,l)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-7 0C-4-30-16-46-30-60L-24-64C-12-52-4-50 0-42 4-54 16-60 26-70L31-66C18-52 6-34 9 0Z" fill="#6B4A31"/><g fill="${c}"><circle cx="-34" cy="-76" r="27"/><circle cx="0" cy="-96" r="33"/><circle cx="35" cy="-80" r="28"/><circle cx="2" cy="-68" r="24"/></g><g fill="${l}"><circle cx="-40" cy="-86" r="13"/><circle cx="-6" cy="-110" r="16"/><circle cx="32" cy="-92" r="12"/></g></g>`;
+const W=[
+['#1C2C66,#6D63A6 48%,#F4B79F 78%',0,'FFF3CF,86%,5%,66',vouna('#4B4A86',190,26)+thal('#34508F','#F7D3B4',206)+'<path d="M556 206h60l-14 214h-32Z" fill="#FFE9BE" opacity=".22"/><g class="plei"><path d="M352 316h96l-15 24h-66Z" fill="#B5483A"/><path d="M398 312V232l44 72Z" fill="#fff"/><path d="M392 312V244l-34 60Z" fill="#FFD071"/></g>'],
+['#69B7E8,#BFE6F2 60%,#FDF0D2',1,'FFE07A,86%,5%,80',lof('#8CC48A',210,50)+lof('#6BAF6B',270,40)+dentro(330,330,1.55,'#3F8F4F','#5DB066')+'<g stroke="#7A4B2C" stroke-width="7" stroke-linecap="round" fill="none"><path d="M418 336h104M470 336v40M448 378h44"/><path d="M398 304v72M398 344h-0M398 346h24M422 346v30M542 304v72M542 346h-24M518 346v30" stroke="#2F6F9F"/></g><path d="M452 332v-13h15v13ZM476 332v-13h15v13Z" fill="#fff"/>'+POUL],
+['#F59E6C,#FBCF9A 45%,#FFF0D0',1,'FFF6D6,50%,30%,120','<path d="M-40 420L230 120 330 214 470 40 860 420Z" fill="#7A6FA8"/><path d="M470 40L394 134l40-14 26 26 34-22 40 20Z" fill="#fff"/><path d="M230 120l-46 52 28-8 20 16 24-14 26 8Z" fill="#fff"/>'+lof('#5C8F6C',330,46)+'<path d="M380 420C420 370 330 350 392 318S420 280 440 262" stroke="#F3DDB0" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M470 40v-34" stroke="#5A3520" stroke-width="4"/><path d="M472 6l34 10-34 11Z" fill="#C93A22"/>'+POUL],
+['#070F2E,#1B2660 50%,#5B4A8C',0,'FFF3CF,86%,5%,62','<g fill="#FFF7DE">'+Array.from({length:60},(_,i)=>`<circle cx="${(i*137)%800}" cy="${(i*53)%200}" r="${.8+(i%4)*.5}" opacity="${.4+(i%5)*.12}"/>`).join('')+'</g>'+lof('#2C3568',270,60)+lof('#1B2348',330,34)+dentro(400,372,1.75,'#5E7F6B','#86A588')],
+['#7CC6EE,#CFEDF2 58%,#F3F7DA',1,'FFE07A,86%,5%,80',vouna('#9CC7BE',170,34)+lof('#8FCB7E',220,44)+lof('#6DB663',276,30)+anthi(['#E8412F','#F25A43','#FFF','#FFD84D','#E8412F'],282)+POUL],
+['#7FC4EA,#FCE7B4 66%,#FFE3A0',1,'FFD84D,86%,5%,80',lof('#A9C978',206,40)+lof('#E6BE57',262,34)+lof('#D9A93F',322,26)+'<path d="M420 420C470 350 330 330 400 270" stroke="#F6E6BE" stroke-width="26" fill="none"/><g><path d="M300 262l10-76h44l10 76Z" fill="#fff"/><path d="M306 188l26-26 26 26Z" fill="#A94F33"/><rect x="323" y="226" width="18" height="36" rx="9" fill="#2F6F9F"/><g stroke="#6B452B" stroke-width="4"><path d="M332 194L374 152M332 194L290 152M332 194L374 236M332 194L290 236"/></g><g fill="#FFF6E3" stroke="#6B452B"><path d="M340 180l28-32 12 12-32 28ZM318 186l-32-28 12-12 28 32ZM346 208l28 32-12 12-28-32ZM324 208l-28 32-12-12 28-32Z"/></g></g>'+POUL],
+['#58AEE0,#BEE5F0 62%,#E9F6EE',1,'FFE98F,86%,6%,80',vouna('#8DB9CF',200,22)+thal('#2F8FBF','#DDF4FA',212)+'<path d="M470 420C470 330 540 290 800 268V420Z" fill="#B98F5E"/><path d="M512 420C520 340 590 312 800 296V420Z" fill="#8FBF6A"/><g><path d="M508 304l9-128h34l9 128Z" fill="#fff"/><path d="M511 270h46l2 24h-50ZM514 222h40l2 24h-44Z" fill="#C93A22"/><rect x="516" y="152" width="36" height="24" fill="#FFE07A"/><path d="M510 152l24-24 24 24Z" fill="#C93A22"/></g><g class="plei"><path d="M300 312h70l-11 18h-48Z" fill="#1F5F8B"/><path d="M334 308v-62l36 56Z" fill="#fff"/></g>'+POUL],
+['#7CCBF0,#D6F0F6 60%,#FFF3D8',1,'FFE07A,86%,5%,80','<g fill="none" stroke-width="13" opacity=".8"><path d="M190 300a210 210 0 0 1 420 0" stroke="#F0584C"/><path d="M203 300a197 197 0 0 1 394 0" stroke="#FFA63D"/><path d="M216 300a184 184 0 0 1 368 0" stroke="#FFE04F"/><path d="M229 300a171 171 0 0 1 342 0" stroke="#5CC46B"/><path d="M242 300a158 158 0 0 1 316 0" stroke="#4C9FE8"/></g>'+lof('#8FD07E',286,40)+lof('#66B85E',330,26)+anthi(['#FF8FB3','#FFF','#FFD84D','#B48BE8'],336)+'<g class="plei"><path d="M330 158l0 128M362 128l-20 158M396 164l-40 122" stroke="#54606E" stroke-width="1.8"/><ellipse cx="330" cy="136" rx="22" ry="27" fill="#F0584C"/><ellipse cx="364" cy="104" rx="22" ry="27" fill="#FFC93D"/><ellipse cx="398" cy="140" rx="22" ry="27" fill="#6C7BE8"/></g>']];
+function kosm(i){const w=W[i],h=w[2].split(',');return `<div class="kosm" aria-hidden="true" style="background:linear-gradient(180deg,${w[0]})">${+h[3]?`<div class="il" style="left:${h[1]};top:${h[2]};width:${h[3]}px;height:${h[3]}px;margin-left:-${h[3]/2}px;background:#${h[0]};box-shadow:0 0 60px 18px #${h[0]}88"></div>`:''}<svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice">${w[3]}</svg></div>`}
 let last=null;
-function panel(html,c){const d=$('dom');d.style.setProperty('--c',c);d.innerHTML=`<div class="m"><button class="piso">${L[G].pi}</button>${html}</div>`;d.classList.add('on');d.scrollTop=0;document.body.style.overflow='hidden';d.querySelector('.piso').onclick=()=>history.back();d.querySelector('.piso').focus({preventScroll:true})}
-function inside(i){const s=S[i],e=ep(s);panel(TZ+`<h2 id="dt">${g(s[2])}</h2><p>${g(s[3])}</p>${s[5]?`<p style="background:rgba(0,0,0,.3);border-radius:14px;padding:11px 14px;margin-top:14px;font-weight:700">${g(s[5])}</p>`:''}${e.map(row).join('')||`<p>${L[G].kl}</p>`}`,s[0])}
-function all(){panel(`<h2 id="dt">${L[G].olat}</h2>`+S.map(s=>ep(s).length?`<h3>${g(s[2])}</h3>`+ep(s).map(row).join(''):'').join(''),'#22305F')}
-let tl=-1;function luck(){const p=S.flatMap(s=>ep(s).filter(o=>!/panikos|agxos|aypnia|thymos|penthos|kourasi|themata|describe|filos|mazi/.test(o[1])&&o[0]!=='self').map(o=>[s,o]));let n;do n=Math.floor(Math.random()*p.length);while(n===tl&&p.length>1);tl=n;panel(TZ+`<h2 id="dt">${L[G].tyt}</h2>${row(p[n][1])}<button class="piso" id="allo" style="margin-top:22px">🎲 ${L[G].tyn}</button>`,p[n][0][0]);$('allo').onclick=luck}
+let neo=true;
+function panel(html,c,w){const d=$('dom'),n=neo;neo=false;d.style.setProperty('--c',c);d.className='on'+(W[w][1]?' sk':'')+(n?' neo':'')+' s'+w;d.innerHTML=kosm(w)+`<div class="m"><button class="piso">${L[G].pi}</button>${html}</div>`+(n?`<div class="fyla" aria-hidden="true" style="--f:${mix(c,-.12)}"><b></b><b></b></div>`:'');if(n)setTimeout(()=>{const f=d.querySelector('.fyla');if(f)f.remove()},1500);d.scrollTop=0;document.body.style.overflow='hidden';d.querySelector('.piso').onclick=()=>history.back();d.querySelector('.piso').focus({preventScroll:true})}
+function inside(i){const s=S[i],e=ep(s);panel(`<h2 id="dt">${g(s[2])}</h2><p>${g(s[3])}</p>${s[5]?`<p style="background:#8E1F14;color:#fff;border-radius:14px;padding:11px 14px;margin-top:14px;font-weight:700">${g(s[5])}</p>`:''}${e.map(row).join('')||`<p>${L[G].kl}</p>`}`,s[0],i)}
+function all(){panel(`<h2 id="dt">${L[G].olat}</h2>`+S.map(s=>ep(s).length?`<h3>${g(s[2])}</h3>`+ep(s).map(row).join(''):'').join(''),'#2F6F9F',6)}
+let tl=-1;function luck(){const p=S.flatMap(s=>ep(s).filter(o=>!/panikos|agxos|aypnia|thymos|penthos|kourasi|themata|describe|filos|mazi/.test(o[1])&&o[0]!=='self').map(o=>[s,o]));let n;do n=Math.floor(Math.random()*p.length);while(n===tl&&p.length>1);tl=n;panel(`<h2 id="dt">${L[G].tyt}</h2>${row(p[n][1])}<button class="piso" id="allo" style="margin-top:22px">🎲 ${L[G].tyn}</button>`,p[n][0][0],S.indexOf(p[n][0]));$('allo').onclick=luck}
 function route(){const h=location.hash.slice(1),k=$('skini');
  if(/^s[0-7]$/.test(h))inside(+h[1]);else if(h==='oles')all();else if(h==='tyxi')luck();
- else{$('dom').classList.remove('on');document.body.style.overflow='';k.classList.remove('mesa');k.style.transform='';if(last){last.focus({preventScroll:true});last=null}}}
+ else{neo=true;$('dom').classList.remove('on');document.body.style.overflow='';k.classList.remove('mesa');k.style.transform='';if(last){last.focus({preventScroll:true});last=null}}}
 $('chorio').onclick=e=>{const b=e.target.closest('.spiti');if(!b)return;last=b;const i=b.dataset.i,r=b.getBoundingClientRect(),k=$('skini'),q=matchMedia('(prefers-reduced-motion:reduce)').matches;
- if(!q){k.style.transformOrigin=`${r.left+r.width/2}px ${r.top+scrollY+r.height*.86}px`;k.classList.add('mesa');k.style.transform='scale(5)'}
+ if(!q){k.style.transformOrigin=`${r.left+r.width*.24}px ${r.top+scrollY+r.height*.755}px`;k.classList.add('mesa');k.style.transform='scale(7)'}
  setTimeout(()=>{location.hash='s'+i},q?0:480)};
 $('ola').onclick=()=>location.hash='oles';$('tyxi').onclick=()=>location.hash='tyxi';
 $('glossa').onclick=()=>{G=G==='el'?'en':'el';mn.set('gl',G);draw();route()};
@@ -247,7 +277,7 @@ function find(){const v=nrm($('lex').value.trim()),o=$('vrika');if(v.length<2){o
  res.sort((a,b)=>b[0]-a[0]);o.innerHTML=res.length?res.slice(0,3).map(r=>row(r[1])).join(''):`<p>${L[G].no}</p>`}
 $('lex').oninput=find;
 $('steile').onclick=async()=>{const u=location.origin+location.pathname;try{if(navigator.share)await navigator.share({title:document.title,text:L[G].msg,url:u});else{await navigator.clipboard.writeText(L[G].msg+' '+u);$('steile').textContent='✓ '+L[G].cp;setTimeout(()=>$('steile').textContent=L[G].st,2000)}}catch(e){}};
-$('grapse').onclick=e=>{e.preventDefault();location.href='mailto:'+['cyp','11111'].join('')+'@'+['gmail','com'].join('.')+'?subject='+encodeURIComponent(G==='el'?'Το Χωριό':'The Village')+'&body='+encodeURIComponent(G==='el'?'Γεια σας κ. Χρίστο,\n\n':'Hello Christos,\n\n')};
+$('grapse').onclick=e=>{e.preventDefault();location.href='mailto:'+['cyp','11111'].join('')+'@'+['gmail','com'].join('.')+'?subject='+encodeURIComponent(G==='el'?'Παράθυρο για όλους':'A Window for All')+'&body='+encodeURIComponent(G==='el'?'Γεια σας κ. Χρίστο,\n\n':'Hello Christos,\n\n')};
 addEventListener('hashchange',route);addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash.length>1)history.back()});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{lofoi();stars()},150)});
 addEventListener('pageshow',e=>{if(e.persisted)route()});
