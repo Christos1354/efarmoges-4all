@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Το Χωριό · Τι χρειάζεσαι σήμερα;</title>
+<!-- Το Χωριό · έκδοση 25-12-2026 (1η). Κάθε σπίτι είναι μια ανάγκη και σε πάει στη σωστή εφαρμογή. -->
+<meta name="description" content="Ένα χωριό με αναμμένα παράθυρα. Πες τι χρειάζεσαι σήμερα και η σωστή πόρτα ανοίγει. Δωρεάν, χωρίς εγγραφή.">
+<meta name="theme-color" content="#0E1B3D">
+<meta name="author" content="Χρίστος">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Το Χωριό">
+<style>
+@font-face{font-family:Vk;font-weight:700;font-display:swap;src:url(vollkorn-greek-700-normal.woff2) format("woff2");unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:Vk;font-weight:700;font-display:swap;src:url(vollkorn-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--s1:#0B1638;--s2:#27336B;--s3:#8A5A86;--ink:#FFF6E3;--hill1:#26345F;--hill2:#1B274C;--gr:#2C3B57;--sea:#14264F;--lit:#FFD071;--glow:.95;--star:1}
+body.proi{--s1:#5FB3E6;--s2:#A9DBF0;--s3:#FFE3B8;--ink:#12304A;--hill1:#8DBFA0;--hill2:#6BA583;--gr:#5C8F6C;--sea:#2F8FBF;--lit:#FFE7A8;--glow:.25;--star:0}
+body.mera{--s1:#3E9BE0;--s2:#8ECDF2;--s3:#E6F5F7;--ink:#0E2C47;--hill1:#86BD86;--hill2:#62A06A;--gr:#4F8A58;--sea:#1F7FB8;--lit:#FFF0C2;--glow:.15;--star:0}
+body.dysi{--s1:#3B2C6E;--s2:#C2557A;--s3:#FFB067;--ink:#FFF3DF;--hill1:#6A4470;--hill2:#4B3260;--gr:#5A4066;--sea:#5B3A78;--lit:#FFCF6B;--glow:.8;--star:.35}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 19px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--s1);overflow-x:hidden}
+button,input,a{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid #fff;outline-offset:3px;border-radius:12px}
+h1,h2{font-family:Vk,Georgia,serif;font-weight:700;margin:0;text-wrap:balance}
+#skini{position:relative;min-height:100vh;overflow:hidden;background:linear-gradient(180deg,var(--s1) 0,var(--s2) 230px,var(--s3) 440px,var(--hill1) 441px);transition:transform .7s cubic-bezier(.6,0,.3,1),filter .7s}
+#skini.mesa{filter:brightness(1.25)}
+#asteria{position:absolute;inset:0 0 auto 0;height:420px;width:100%;opacity:var(--star);pointer-events:none}
+#fos{position:absolute;right:8%;top:92px;width:74px;height:74px;border-radius:50%;background:#FFF3CF;box-shadow:0 0 50px 14px rgba(255,240,190,.35)}
+body.proi #fos,body.mera #fos{background:#FFD84D;box-shadow:0 0 70px 26px rgba(255,216,77,.55)}
+body.dysi #fos{background:#FFDF8E;top:190px}
+.top{position:relative;z-index:3;display:flex;gap:8px;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 14px 0;max-width:1080px;margin:auto}
+.top button{min-height:46px;padding:0 16px;border-radius:23px;border:0;background:rgba(8,16,44,.5);color:#fff;font-weight:700;font-size:17px}
+header{position:relative;z-index:2;max-width:1080px;margin:auto;padding:18px 18px 10px}
+h1{font-size:clamp(38px,10.4vw,70px);line-height:1.03;max-width:8.5em}
+header p{margin:10px 0 0;font-size:20px;max-width:24em}
+#ora{display:inline-block;margin-top:12px;border:0;background:var(--ink);color:var(--s1);font-weight:700;border-radius:16px;padding:11px 16px;text-align:left;text-decoration:none}
+#chorio{position:relative;z-index:1;max-width:1080px;margin:auto;padding:8px 8px 30px;display:grid;grid-template-columns:1fr 1fr;column-gap:4px}
+.lofos{position:absolute;left:-60vw;right:-60vw;pointer-events:none}
+.spiti{position:relative;border:0;background:none;padding:0;display:block;width:100%;aspect-ratio:180/168;z-index:1}
+.spiti svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.spiti span{position:absolute;left:10%;right:10%;top:38%;height:26%;display:grid;place-items:center;text-align:center;font-weight:800;font-size:clamp(16.5px,4.5vw,24px);line-height:1.05;color:#fff;letter-spacing:-.01em}
+.spiti:active svg{transform:scale(.97)}
+.spiti .fws{fill:var(--lit)}
+.spiti .lampsi{opacity:var(--glow)}
+.kapnos circle{animation:kapnos 6s linear infinite;opacity:0}
+.kapnos circle:nth-child(2){animation-delay:2s}.kapnos circle:nth-child(3){animation-delay:4s}
+@keyframes kapnos{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:.5}100%{transform:translate(16px,-46px) scale(2);opacity:0}}
+.lamp{animation:lamp 2.6s ease-in-out infinite}.lamp:nth-child(even){animation-delay:1.3s}
+@keyframes lamp{50%{opacity:.35}}
+.fws{animation:tremo 7s ease-in-out infinite}
+@keyframes tremo{0%,100%{opacity:1}46%{opacity:1}50%{opacity:.82}54%{opacity:1}}
+.thal{position:relative;z-index:2;background:linear-gradient(180deg,var(--sea),#0A1530);color:#fff;padding:54px 16px calc(34px + env(safe-area-inset-bottom));margin-top:-14px}
+.thal>svg.kyma{position:absolute;left:0;top:-25px;width:100%;height:26px}
+.thal>div{max-width:720px;margin:auto;position:relative}
+.thal h2{font-size:29px;margin-bottom:10px}
+#lex{width:100%;height:62px;border:0;border-radius:18px;padding:0 18px;font-size:20px;background:#fff;color:#12203F}
+#lex::placeholder{color:#5C6885}
+#faros{display:flex;align-items:center;gap:14px;width:100%;margin-top:22px;border:0;border-radius:20px;background:#C93A22;color:#fff;padding:16px 18px;text-align:left;text-decoration:none;font-size:22px;font-weight:800;line-height:1.2}
+#faros i{font-style:normal;font-size:36px}
+#faros small{display:block;font-size:17px;font-weight:500;margin-top:3px}
+.dyo{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.dyo button{flex:1 1 150px;min-height:56px;border-radius:16px;border:2px solid rgba(255,255,255,.65);background:none;color:#fff;font-weight:700}
+footer{margin-top:28px;font-size:16px;color:#D5DEF5}
+footer a{color:#fff;display:inline-block;padding:8px 0}
+.gr{display:flex;align-items:center;gap:14px;width:100%;text-decoration:none;color:#1B2238;background:#fff;border-radius:18px;padding:15px 16px;margin-top:12px;min-height:78px;box-shadow:0 4px 0 rgba(0,0,0,.16)}
+.gr:active{transform:translateY(3px);box-shadow:none}
+.gr i{font-style:normal;font-size:35px;flex:none;width:42px;text-align:center}
+.gr b{display:block;font-size:20.5px;line-height:1.22}
+.gr small{display:block;font-size:17px;color:#46506C;margin-top:3px;line-height:1.3}
+#dom{position:fixed;inset:0;z-index:20;overflow:auto;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s;background:var(--c,#A6432F);color:#fff;-webkit-overflow-scrolling:touch}
+#dom.on{visibility:visible;opacity:1}
+#dom .m{max-width:680px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px 50px;position:relative}
+#dom .piso{min-height:52px;border:0;border-radius:26px;background:rgba(0,0,0,.32);color:#fff;font-weight:700;padding:0 20px}
+#dom h2{font-size:clamp(34px,9vw,50px);line-height:1.06;margin:20px 0 4px}
+#dom p{margin:6px 0 0;font-size:20px}
+#dom h3{font-size:22px;margin:30px 0 0}
+.tzaki{position:absolute;right:10px;top:8px;width:104px;height:104px;pointer-events:none}
+.floga{transform-origin:52px 84px;animation:floga 1.1s ease-in-out infinite alternate}
+@keyframes floga{to{transform:scale(1.07,.9) skewX(3deg)}}
+@media(min-width:760px){#chorio{grid-template-columns:repeat(4,1fr);column-gap:10px;padding-top:0}.spiti span{font-size:21px}header{padding-top:26px}#fos{width:104px;height:104px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="skini">
+ <canvas id="asteria" aria-hidden="true"></canvas><div id="fos" aria-hidden="true"></div>
+ <div class="top"><button id="ola"></button><button id="glossa"></button></div>
+ <header><h1 id="t1"></h1><p id="t2"></p><a id="ora"></a></header>
+ <main id="chorio"></main>
+ <section class="thal"><svg class="kyma" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26V14Q25 0 50 14T100 14 150 14 200 14 250 14 300 14 350 14 400 14V26Z" fill="var(--sea)"/></svg>
+  <div><h2><label for="lex" id="t3"></label></h2><input id="lex" type="search" autocomplete="off" enterkeyhint="search"><div id="vrika" aria-live="polite"></div>
+  <a id="faros" href="https://next-2u.pages.dev/#krisi"><i>🛟</i><span id="t4"></span></a>
+  <div class="dyo"><button id="tyxi"></button><button id="steile"></button></div>
+  <footer><span id="t5"></span><br>© 2026 Χρίστος · <a href="#" id="grapse"></a></footer></div></section>
+</div>
+<div id="dom" role="dialog" aria-modal="true" aria-labelledby="dt"></div>
+<script>
+/* ===== ΕΦΑΡΜΟΓΕΣ: εικόνα, όνομα, διεύθυνση, όνομα στο λουκέτο ('' = δεν έχει) ===== */
+const A={
+next:['🫶','NEXT-2U','https://next-2u.pages.dev/',''],
+avli:['🏡','Η Αυλή μας','https://avli-mas.pages.dev/','Η Αυλή μας'],
+self:['💖','Self-care','https://self-care-4all.pages.dev/','Self-care'],
+gnos:['🪞','Αυτογνωσία','https://aftognosia-4all.pages.dev/','Αυτογνωσία'],
+exel:['🌱','Αυτοεξέλιξη','https://aftoexelixi-4all.pages.dev/','Αυτοεξέλιξη'],
+sofoi:['🦉','7 ημέρες με τους Σοφούς','https://sofoi-4all.pages.dev/','Σοφοί'],
+inner:['🌌','Innerlife 4all','https://innerlife-4all.pages.dev/','InnerLife 4all'],
+kosmos:['🌏','Σοφία του Κόσμου','https://sofia-tou-kosmou.pages.dev/','Σοφία του Κόσμου'],
+zoi:['📖','Μια ζωή, μια ιστορία','https://mia-zoi-4all.pages.dev/','Μια ζωή, μια ιστορία'],
+ygeia:['🩺','Υγεία','https://ygeia-4all.pages.dev/','Υγεία'],
+mera:['☀️','Καλή Μέρα μου','https://kalimera-4all.pages.dev/','Καλή Μέρα μου'],
+fyl:['🛡️','Φύλακας Απατών','https://fylakas.pages.dev/','Φύλακας'],
+ai:['🔍','Αλήθεια ή AI;','https://alitheia-4all.pages.dev/','Αλήθεια ή AI'],
+life:['🚀','Έτοιμος για τη Ζωή','https://life-4all.pages.dev/','Έτοιμος για τη Ζωή'],
+qr:['🔳','Κωδικοί QR','https://qr-4all.pages.dev/','Κωδικοί QR'],
+foto:['📸','Φωτογραφίες','https://photo-cleanup-christos.pages.dev/','Φωτογραφίες'],
+eng:['🇬🇧','Αγγλικά σε 5 λεπτά','https://english-4all.pages.dev/','Αγγλικά σε 5 λεπτά'],
+kith:['🎶','Μαθαίνω κιθάρα','https://kithara-4all.pages.dev/','Μαθαίνω κιθάρα'],
+syg:['🎸','Συγχορδίες','https://chords-4all.pages.dev/','Συγχορδίες'],
+okt:['🎼','Οκτώηχος','https://oktoichos.pages.dev/','Οκτώηχος'],
+dias:['🎚️','Διαστήματα','https://isokratis-4all.pages.dev/','Διαστήματα'],
+nea:['📰','Παγκόσμιος Παλμός','https://news-4all.pages.dev/','Παγκόσμιος Παλμός'],
+mnimi:['🧠','Μνήμη & Σοφία','https://mnimi-sofia.pages.dev/','Μνήμη και Σοφία'],
+papp:['👴','Παίζω με τον Παππού','https://paizo-me-ton-pappou.pages.dev/','Παίζω με τον Παππού'],
+paix:['⭐','Παιχνιδόκοσμος','https://paixnidokosmos.pages.dev/','Παιχνιδόκοσμος'],
+zogr:['🎨','Μικρός Ζωγράφος','https://mikros-zografos.pages.dev/','Μικρός Ζωγράφος']};
+/* αγγλικά ονόματα όπου βοηθούν */
+const EN={avli:'Our Courtyard',gnos:'Self-knowledge',exel:'Self-growth, 365 days',sofoi:'7 days with the Sages',kosmos:'Wisdom of the World',zoi:'One life, one story',ygeia:'Health',mera:'My Good Day',fyl:'Scam Guard',ai:'Real or AI?',life:'Ready for Life',qr:'QR Codes',foto:'Photos',eng:'English in 5 minutes',kith:'Learning guitar',syg:'Chords',okt:'Oktoichos',dias:'Byzantine intervals',nea:'World Pulse',mnimi:'Memory & Wisdom',papp:'Playing with Grandpa',paix:'World of games',zogr:'Little Painter'};
+/* ===== ΣΠΙΤΙΑ: [χρώμα, σχήμα, όνομα, ερώτηση, επιλογές[εφαρμογή, κομμάτι, ανάγκη, τι θα βρει, λέξεις]] ===== */
+const S=[
+['#2F6F9F','kam',['Να ηρεμήσω','To calm down'],['Τι σε βαραίνει τώρα;','What weighs on you now?'],[
+ ['next','n-panikos',['Με έπιασε πανικός','I am having a panic attack'],['Βήματα για τα επόμενα λεπτά','Steps for the next few minutes'],'πανικ κρισ τρεμω φοβαμαι panic'],
+ ['next','n-agxos',['Έχω άγχος','I feel anxious'],['Κάτι μικρό να κάνεις τώρα','One small thing to do now'],'αγχ στρες πιεση νευρ ανησυχ stress anx worr'],
+ ['next','e-anasa',['Θέλω να πάρω μια ανάσα','I want to breathe slowly'],['Ήρεμη αναπνοή με οδηγό','Calm, guided breathing'],'ανασα αναπνο ηρεμ χαλαρ breath calm relax'],
+ ['next','n-aypnia',['Δεν με παίρνει ο ύπνος','I cannot sleep'],['Τι να κάνεις απόψε','What to do tonight'],'υπν κοιμ ξαγρυπν νυχτα sleep insom night'],
+ ['next','n-thymos',['Βράζω από θυμό','I am boiling with anger'],['Πριν μιλήσεις ή απαντήσεις','Before you speak or reply'],'θυμ νευρα οργη anger angry']]],
+['#B5483A','dir',['Μια παρέα','Some company'],['Ποιον θα ήθελες κοντά σου;','Who would you like near you?'],[
+ ['next','mazi',['Νιώθω μοναξιά','I feel lonely'],['Ποιος μπορεί να σε ακούσει και έτοιμα λόγια για να ξεκινήσεις','Who can listen, and ready words to begin'],'μονος μονη μοναξ παρεα κανεις lonel alone'],
+ ['avli','',['Θέλω να γράψω σε μια παρέα','I want to share with others'],['Σκέψεις, φωτογραφίες, παζάρι. Μπαίνεις με το όνομά σου','Thoughts, photos, a small market. Join with your name'],'φιλ γνωρισ παρεα πουλ αγορ χαριζ friend share sell buy'],
+ ['next','filos',['Ανησυχώ για κάποιον','I am worried about someone'],['Πώς στέκεσαι κοντά του','How to stand by them'],'ανησυχω για δικο αγαπημεν worried someone'],
+ ['zoi','',['Θέλω να πω την ιστορία μου','I want to tell my story'],['Ερωτήσεις ζωής, για παιδιά και εγγόνια','Life questions, for children and grandchildren'],'ιστορια αναμνησ εγγον βιβλιο story memor grandch']]],
+['#6A4C93','pyr',['Να πάρω δύναμη','To find strength'],['Πού θέλεις δύναμη;','Where do you need strength?'],[
+ ['self','',['Με πληγώνουν ή με εκμεταλλεύονται','People hurt or use me'],['Αυτοπεποίθηση, βήμα βήμα','Confidence, step by step'],'αυτοπεποιθ πληγων εκμεταλ αφεντικ συναδελφ ορια οχι confid boss bull'],
+ ['gnos','',['Θέλω να με γνωρίσω καλύτερα','I want to know myself better'],['Διαλέγεις τι σε απασχολεί και παίρνεις απάντηση','Pick what concerns you and get an answer'],'γνωρισ εαυτο ποιος myself'],
+ ['exel','',['Ένα μικρό βήμα κάθε μέρα','One small step every day'],['Μία σκέψη και μία πράξη, 365 ημέρες','One thought, one practice, 365 days'],'βημα αλλαγ συνηθ εξελ grow habit change'],
+ ['next','n-kourasi',['Έχω εξαντληθεί','I am exhausted'],['Από πού να πιάσεις την άκρη','Where to begin'],'κουρ εξαντλ tired exhaust burn']]],
+['#C98A1B','tro',['Νόημα και σοφία','Meaning and wisdom'],['Τι ψάχνει η ψυχή σου;','What is your soul looking for?'],[
+ ['inner','',['Λίγη σιωπή και ένα κερί','Some silence and a candle'],['Ένας χώρος για όλους, όποια πίστη κι αν έχεις','A place for all, whatever you believe'],'κερι προσευχ θεο πιστη σιωπη ψυχη νοημα candle pray god faith meaning'],
+ ['sofoi','',['Μια συμβουλή από έναν σοφό','Advice from a sage'],['Επίκτητος, Σωκράτης και άλλοι, μία εβδομάδα ο καθένας','Epictetus, Socrates and others, a week with each'],'σοφ φιλοσοφ επικτητ σωκρατ πλατων συμβουλ wis phil socrat stoic'],
+ ['kosmos','',['Μια παροιμία για σήμερα','A proverb for today'],['Από κάθε γωνιά της γης','From every corner of the earth'],'παροιμ ρητο γνωμ proverb quote'],
+ ['next','t-penthos',['Έχασα έναν άνθρωπο','I lost someone'],['Λόγια για το πένθος','Words about grief'],'πενθ εχασα πεθανε θανατ απωλεια χηρ grief lost died death']]],
+['#2E7D5B','dir',['Για την υγεία μου','My health'],['Τι θέλεις να κάνεις;','What would you like to do?'],[
+ ['ygeia','describe',['Κάτι νιώθω στο σώμα μου','Something feels wrong in my body'],['Το περιγράφεις και βλέπεις τα σημάδια κινδύνου','Describe it and see the warning signs'],'πον σωμα συμπτωμ πυρετ ζαλ ποναει αρρωστ υγεια pain ill sick symptom health'],
+ ['ygeia','doctor',['Πάω σε γιατρό','I am seeing a doctor'],['Να μην ξεχάσεις τίποτα','So you forget nothing'],'γιατρ ραντεβου ερωτησ doctor appoint'],
+ ['ygeia','exams',['Ποιες εξετάσεις χρειάζομαι;','Which check-ups do I need?'],['Προληπτικές εξετάσεις ανά ηλικία','Preventive check-ups by age'],'εξετασ προληψ αιμα check exam test'],
+ ['next','themata',['Βαραίνει η διάθεσή μου','My mood is low'],['Απλές εξηγήσεις με ιατρικές πηγές','Simple explanations with medical sources'],'διαθεσ λυπ στεναχ καταθλιψ κλαι mood sad depress cry']],['Πόνος στο στήθος, δυσκολία στην ανάσα, ξαφνική αδυναμία: κάλεσε αμέσως 112.','Chest pain, trouble breathing, sudden weakness: call 112 or your local emergency number now.']],
+['#8C5A3C','pyr',['Για κάθε μέρα','Everyday life'],['Τι θέλεις να τακτοποιήσεις;','What do you want to sort out?'],[
+ ['mera','money',['Να φτάνουν τα λεφτά','To make ends meet'],['Μικρές οικονομίες για το σπίτι','Small savings at home'],'λεφτ χρημα οικονομ ακριβ λογαριασμ μηνας money save bill'],
+ ['mera','rights',['Τι δικαιούμαι;','What am I entitled to?'],['Επιδόματα και δικαιώματα','Benefits and rights'],'δικαιωμ επιδομ συνταξ rights benefit pension'],
+ ['fyl','',['Μου ήρθε ύποπτο μήνυμα','I got a suspicious message'],['Δες αν μοιάζει με απάτη πριν απαντήσεις','See if it looks like a scam before you reply'],'απατ υποπτ μηνυμα τηλεφων κλεψ scam fraud suspic'],
+ ['ai','',['Είναι αληθινή αυτή η φωτογραφία;','Is this photo real?'],['Φωτογραφίες, βίντεο, τραγούδια, κείμενα','Photos, videos, songs, texts'],'αληθιν ψευτ τεχνητ φωτογραφια βιντεο fake real photo ai'],
+ ['life','',['Πρώτη δουλειά, πρώτο σπίτι','First job, first home'],['Εργαλεία για ηλικίες 15 έως 40','Tools for ages 15 to 40'],'δουλεια νεος σπιτι ενοικι βιογραφ μαγειρ job rent cv cook young'],
+ ['foto','',['Να μαζέψω τις φωτογραφίες μου','To tidy up my photos'],['Άλμπουμ που ξεφυλλίζεις και καθάρισμα','A flip album and clean-up'],'αλμπουμ φωτογραφιες καθαρ album'],
+ ['qr','',['Να φτιάξω ή να διαβάσω κωδικό QR','To make or read a QR code'],['Για μια διεύθυνση, ένα βιβλίο, ό,τι θέλεις','For an address, a book, anything'],'qr κωδικ']]],
+['#1F7A8C','tro',['Να μάθω κάτι','To learn something'],['Τι θα ήθελες να μάθεις;','What would you like to learn?'],[
+ ['eng','',['Αγγλικά','English'],['Πέντε λεπτά την ημέρα','Five minutes a day'],'αγγλικ γλωσσ γραμματ english languag'],
+ ['kith','',['Κιθάρα','Guitar'],['Τραγούδια με μελωδία και συγχορδίες','Songs with melody and chords'],'κιθαρ τραγουδ μουσικ guitar song music'],
+ ['syg','',['Τις συγχορδίες ενός τραγουδιού','The chords of a song'],['Από αρχείο ή μικρόφωνο','From a file or microphone'],'συγχορδ ακορντ chord'],
+ ['okt','',['Βυζαντινή μουσική','Byzantine music'],['Οι οκτώ ήχοι και τα απηχήματά τους','The eight modes'],'βυζαντ ψαλτ ψαλμ ηχο byzant chant'],
+ ['dias','',['Διαστήματα και ισοκράτημα','Intervals and drone'],['Οι κλίμακες της βυζαντινής μουσικής','The scales of Byzantine music'],'ισοκρατ κλιμακ διαστημ scale drone'],
+ ['nea','',['Τι γίνεται στον κόσμο','What is happening in the world'],['Ειδήσεις με λίγα λόγια','The news in a few words'],'νεα ειδησ κοσμο news world']]],
+['#C2456F','kam',['Παιχνίδι και χαρά','Play and joy'],['Με ποιον θα παίξεις;','Who will you play with?'],[
+ ['paix','',['Με ένα παιδί 3 έως 12 ετών','With a child aged 3 to 12'],['Παιχνίδια μάθησης ανά ηλικία','Learning games by age'],'παιδι παιχνιδ μαθημ σχολ child kid game school'],
+ ['papp','',['Παππούς, γιαγιά και εγγόνι','Grandparent and grandchild'],['Παιχνίδια για δύο','Games for two'],'παππου γιαγια εγγον grand'],
+ ['zogr','',['Να ζωγραφίσουμε','Let us paint'],['Χρώματα για μικρά χέρια','Colours for little hands'],'ζωγραφ χρωμα paint draw colour color'],
+ ['mnimi','',['Για το μυαλό μου','For my mind'],['Παιχνίδια μνήμης','Memory games'],'μνημη μυαλο ξεχνα memory brain forget'],
+ ['kosmos','',['Κάτι να χαμογελάσω','Something to make me smile'],['Ήρεμα παιχνίδια και αστεία','Gentle games and jokes'],'γελι αστει χαμογ βαριεμαι smile joke laugh bored']]]
+];
+const L={el:{t1:'Τι χρειάζεσαι σήμερα;',t2:'Διάλεξε ένα σπίτι. Η πόρτα είναι ανοιχτή.',t3:'Ή πες το με δικά σου λόγια',ph:'π.χ. δεν κοιμάμαι, βαριέμαι',t4:'Δεν αντέχω άλλο<small>Άνθρωποι που σε ακούν τώρα</small>',tyxi:'🎲 Διάλεξε εσύ για μένα',st:'💌 Στείλ’ το σε φίλο',ola:'🏘️ Όλες οι πόρτες',gl:'English',pi:'← Πίσω στο χωριό',t5:'Όλα δωρεάν. Ό,τι γράφεις εδώ δεν φεύγει από τη συσκευή σου.',gr:'✏ Γράψε μου',no:'Δεν το βρήκα με αυτά τα λόγια. Δοκίμασε μία μόνο λέξη ή διάλεξε ένα σπίτι.',olat:'Όλες οι πόρτες',cp:'Αντιγράφηκε',msg:'Ένα χωριό με αναμμένα παράθυρα. Διάλεξε τι χρειάζεσαι σήμερα:',kr:'Σκέφτεσαι να κάνεις κακό στον εαυτό σου;',krs:'Μην μείνεις μόνος με αυτό. Πάτησε εδώ τώρα.',tyt:'Για σένα, σήμερα',tyn:'Άλλο ένα',kl:'Αυτό το σπίτι ετοιμάζεται. Δοκίμασε ένα άλλο.'},
+en:{t1:'What do you need today?',t2:'Choose a house. The door is open.',t3:'Or say it in your own words',ph:'e.g. I can’t sleep, I’m bored',t4:'I can’t take any more<small>People who will listen now</small>',tyxi:'🎲 Choose for me',st:'💌 Send to a friend',ola:'🏘️ All doors',gl:'Ελληνικά',pi:'← Back to the village',t5:'All free. What you write here never leaves your device.',gr:'✏ Write to me',no:'I could not find that. Try a single word, or choose a house.',olat:'All doors',cp:'Copied',msg:'A village with lit windows. Choose what you need today:',kr:'Are you thinking of harming yourself?',krs:'Don’t stay alone with this. Tap here now.',tyt:'For you, today',tyn:'Another one',kl:'This house is being prepared. Try another.'}};
+const $=i=>document.getElementById(i),mn={get(k){try{return localStorage.getItem('ch_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('ch_'+k,v)}catch(e){}}};
+let G=mn.get('gl')||((navigator.language||'el').toLowerCase().startsWith('el')?'el':'en');
+const g=a=>a[G==='el'?0:1],name=k=>G==='en'&&EN[k]||A[k][1];
+/* ===== ΛΟΥΚΕΤΑ: δείχνουμε μόνο τις ανοιχτές εφαρμογές ===== */
+let KL={'Καλή Μέρα μου':1,'Συγχορδίες':1,'Μαθαίνω κιθάρα':1,'Οκτώηχος':1,'Διαστήματα':1,'Φωτογραφίες':1};
+try{KL=JSON.parse(mn.get('kl'))||KL}catch(e){}
+const open_=k=>!KL[A[k][3]];
+const ep=s=>s[4].filter(o=>open_(o[0]));
+/* χωρίς τόνους */
+const nrm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ς/g,'σ').replace(/[’']/g,"'");
+const KIND=['αυτοκτον','να πεθανω','να μη ζω','να μην ζω','να μην υπαρχω','να σκοτωθω','κακο στον εαυτο','να τελειωσω τη ζωη','δεν θελω να ζω','δε θελω να ζω','αυτοτραυματ','suicid','kill myself','want to die','end my life','hurt myself','harm myself','self harm','self-harm','δεν αντεχω','δε αντεχω','cant take','can\'t take'];
+/* ===== ΣΧΕΔΙΟ ΣΠΙΤΙΟΥ ===== */
+const mix=(h,p)=>'#'+[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16);return Math.round(p<0?v*(1+p):v+(255-v)*p).toString(16).padStart(2,'0')}).join('');
+const now=new Date(),GIORTI=(now.getMonth()===11&&now.getDate()>=8)||(now.getMonth()===0&&now.getDate()<=7);
+function win(x,y,w,h){return `<rect class="lampsi" x="${x-6}" y="${y-6}" width="${w+12}" height="${h+12}" rx="9" fill="#FFC94F" opacity=".3" style="opacity:calc(var(--glow)*.32)"/><rect class="fws" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/><path d="M${x+w/2} ${y}v${h}M${x} ${y+h/2}h${w}" stroke="#4A2F1E" stroke-width="2.4"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="none" stroke="#4A2F1E" stroke-width="3"/><path d="M${x-3} ${y+h+3}h${w+6}" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>`}
+function house(c,k,i){
+ const d=mix(c,-.28),l=mix(c,.14),r='#A94F33',rd='#7E3522';let roof='',x0=16,x1=164,smoke='',gx=[];
+ if(k==='dir'){roof=`<path d="M6 50L90 8 174 50Z" fill="${r}"/><path d="M90 8L174 50H130Z" fill="${rd}" opacity=".55"/><path d="M4 50h172" stroke="${rd}" stroke-width="7" stroke-linecap="round"/><circle cx="90" cy="33" r="7" class="fws"/><circle cx="90" cy="33" r="7" fill="none" stroke="#4A2F1E" stroke-width="2.5"/><rect x="126" y="6" width="17" height="30" fill="${d}"/><rect x="123" y="3" width="23" height="6" rx="2" fill="${rd}"/>`;smoke=[134,0]}
+ if(k==='kam'){roof=`<path d="M52 48a38 38 0 0 1 76 0Z" fill="#F2EDE2"/><path d="M90 10a38 38 0 0 1 38 38H104a46 46 0 0 0-14-38Z" fill="#CFC7B8"/><circle cx="90" cy="8" r="4" fill="#E9B949"/><path d="M12 48h156" stroke="#F2EDE2" stroke-width="9" stroke-linecap="round"/><circle cx="90" cy="33" r="7" class="fws"/><rect x="26" y="20" width="15" height="26" fill="${d}"/><rect x="23" y="17" width="21" height="6" rx="2" fill="#F2EDE2"/>`;smoke=[33,14]}
+ if(k==='pyr'){roof=`<path d="M12 49h156" stroke="${d}" stroke-width="10" stroke-linecap="round"/><path d="M104 48V26L132 6l28 20v22Z" fill="${l}"/><path d="M98 27L132 3l34 24Z" fill="${r}"/><path d="M132 3l34 24h-20Z" fill="${rd}" opacity=".6"/><rect x="124" y="30" width="16" height="15" rx="8" class="fws"/><path d="M20 46V24h58v22M20 24h58M34 24v22M49 24v22M64 24v22" stroke="#6B452B" stroke-width="4" fill="none"/><g fill="#4F9A5B"><circle cx="24" cy="22" r="8"/><circle cx="38" cy="19" r="9"/><circle cx="54" cy="21" r="8"/><circle cx="70" cy="20" r="9"/></g><g fill="#F28AB2"><circle cx="30" cy="18" r="3"/><circle cx="47" cy="16" r="3"/><circle cx="64" cy="18" r="3"/><circle cx="75" cy="24" r="3"/></g>`}
+ if(k==='tro'){roof=`<path d="M4 50L34 16H146L176 50Z" fill="${r}"/><path d="M34 16H146L150 21H30Z" fill="${rd}"/><g stroke="${rd}" stroke-width="2.5" opacity=".7"><path d="M52 17L36 49M72 17L64 49M90 17V49M108 17L116 49M128 17L144 49"/></g><path d="M4 50h172" stroke="${rd}" stroke-width="7" stroke-linecap="round"/><rect x="44" y="2" width="16" height="22" fill="${d}"/><rect x="41" y="-1" width="22" height="6" rx="2" fill="${rd}"/>`;smoke=[52,-4]}
+ const bulbs=GIORTI?`<path d="M14 54Q52 63 90 54T166 54" stroke="#2C2C34" stroke-width="1.6" fill="none"/>`+[22,40,58,76,94,112,130,148].map((x,j)=>`<circle class="lamp" cx="${x}" cy="${57+Math.sin(x/12)*2}" r="3.6" fill="${['#FF5A4F','#FFD84D','#5BE08B','#6CC5FF'][j%4]}"/>`).join(''):'';
+ return `<svg viewBox="0 0 180 168" aria-hidden="true">${smoke?`<g class="kapnos" fill="#fff">${'<circle cx="'+smoke[0]+'" cy="'+smoke[1]+'" r="5"/>'.repeat(3)}</g>`:''}
+ <path d="M${x0} 50H${x1}V168H${x0}Z" fill="${c}"/><path d="M${x1-22} 50h22V168h-22Z" fill="${d}" opacity=".45"/>${roof}
+ ${win(28,112,28,30)}${win(124,112,28,30)}
+ <path class="lampsi" d="M70 168L50 178H130L110 168Z" fill="#FFC94F" opacity=".5"/><path d="M70 168V124a20 20 0 0 1 40 0v44Z" fill="#4A2F1E"/><path d="M75 168V125a15 15 0 0 1 30 0v43Z" fill="${i%2?'#2F6E8E':'#7A2E2A'}"/><path d="M90 111V168" stroke="#4A2F1E" stroke-width="2"/><circle cx="98" cy="142" r="2.6" fill="#FFD071"/>
+ <circle class="lamp" cx="90" cy="101" r="0"/>${bulbs}
+ <g><rect x="21" y="158" width="13" height="10" rx="2" fill="#B9623E"/><circle cx="27" cy="153" r="8" fill="#4F9A5B"/><circle cx="24" cy="150" r="2.6" fill="#FF8FB3"/><circle cx="31" cy="152" r="2.6" fill="#fff"/></g>
+ ${i===2?'<g fill="#1A1A22"><ellipse cx="146" cy="160" rx="9" ry="7"/><circle cx="137" cy="153" r="5.4"/><path d="M133 150l0-6 4 3zM138 147l4-3 0 6zM154 160q9-3 6-13" /><path d="M154 160q9-3 6-13" fill="none" stroke="#1A1A22" stroke-width="3" stroke-linecap="round"/></g><circle cx="135" cy="153" r="1.1" fill="#FFD84D"/><circle cx="139" cy="153" r="1.1" fill="#FFD84D"/>':''}</svg>`}
+function draw(){
+ const x=L[G];document.documentElement.lang=G;
+ ['t1','t2','t3','t5'].forEach(i=>$(i).textContent=x[i]);$('t4').innerHTML=x.t4;$('lex').placeholder=x.ph;$('tyxi').textContent=x.tyxi;$('steile').textContent=x.st;$('ola').textContent=x.ola;$('glossa').textContent=x.gl;$('grapse').textContent=x.gr;
+ const h=new Date().getHours();document.body.className=h>=6&&h<11?'proi':h>=11&&h<16?'mera':h>=16&&h<19?'dysi':'';
+ /* μια πρόταση ανάλογα με την ώρα */
+ const o=h>=22||h<5?['n-aypnia','🌙 Είναι αργά. Δεν σε παίρνει ο ύπνος;','🌙 It is late. Can’t sleep?']:h<11?['m','🌱 Καλημέρα. Ένα μικρό βήμα για σήμερα','🌱 Good morning. One small step for today']:h<18?['e-anasa','🌬️ Σταμάτα ένα λεπτό και ανάσανε','🌬️ Stop for a minute and breathe']:['k','🌏 Μια παροιμία για το βράδυ σου','🌏 A proverb for your evening'];
+ const u=o[0]==='m'?['exel','']:o[0]==='k'?['kosmos','']:['next',o[0]],a=$('ora');a.style.display=open_(u[0])?'':'none';a.href=A[u[0]][2]+(u[1]?'#'+u[1]:'');a.textContent=G==='el'?o[1]:o[2];
+ $('chorio').innerHTML=S.map((s,i)=>`<button class="spiti" data-i="${i}">${house(s[0],s[1],i)}<span>${g(s[2])}</span></button>`).join('');lofoi();stars();find()}
+function lofoi(){
+ document.querySelectorAll('.lofos').forEach(e=>e.remove());const c=$('chorio'),b=[...c.children],cols=getComputedStyle(c).gridTemplateColumns.split(' ').length;
+ for(let r=0;r<b.length/cols;r++){const f=b[r*cols],y=f.offsetTop+f.offsetHeight,last=r>=b.length/cols-1,d=document.createElement('div');d.className='lofos';
+  const H=f.offsetHeight*.62;d.style.cssText=`top:${y-H*.42}px;height:${last?H*1.6:H*1.75}px;z-index:0`;
+  d.innerHTML=`<svg width="100%" height="100%" viewBox="0 0 800 100" preserveAspectRatio="none"><path d="M0 ${r%2?20:8}Q200 ${r%2?-8:26} 400 ${r%2?14:6}T800 ${r%2?10:18}V100H0Z" fill="var(--${r%2?'hill2':'gr'})"/></svg>`;c.appendChild(d)}}
+function stars(){const c=$('asteria'),w=c.width=innerWidth,h=c.height=420,x=c.getContext('2d');let s=7;const rn=()=>(s=(s*16807)%2147483647)/2147483647;x.fillStyle='#FFF7DE';for(let i=0;i<Math.min(170,w/4);i++){const r=rn()*1.5+.4;x.globalAlpha=.35+rn()*.65;x.beginPath();x.arc(rn()*w,Math.pow(rn(),1.4)*h,r,0,7);x.fill()}}
+const IK={'n-panikos':'⚡','n-agxos':'🌊','e-anasa':'🌬️','n-aypnia':'🌙','n-thymos':'🔥','filos':'🤝','n-kourasi':'🪫','t-penthos':'🕊️','themata':'🌧️','doctor':'📋','exams':'🧪','money':'💶','rights':'⚖️'};
+const row=o=>{const k=o[0];return `<a class="gr" href="${A[k][2]}${o[1]?'#'+o[1]:''}"><i>${IK[o[1]]||A[k][0]}</i><span><b>${g(o[2])}</b><small>${g(o[3])}. <span style="display:inline-block">→ ${name(k)}</span></small></span></a>`.replace('?.','?')};
+const TZ='<svg class="tzaki" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="58" r="44" fill="#FFC94F" opacity=".22"/><g class="floga"><path d="M52 18C60 38 80 44 74 68 71 82 62 86 52 86S33 82 30 68C27 52 42 48 52 18Z" fill="#FF8A2B"/><path d="M53 42c4 12 14 16 11 29-2 9-7 13-12 13s-12-4-13-13c-1-9 9-13 14-29Z" fill="#FFD65A"/></g><path d="M24 90L80 82M24 82L80 90" stroke="#5A3520" stroke-width="8" stroke-linecap="round"/></svg>';
+let last=null;
+function panel(html,c){const d=$('dom');d.style.setProperty('--c',c);d.innerHTML=`<div class="m"><button class="piso">${L[G].pi}</button>${html}</div>`;d.classList.add('on');d.scrollTop=0;document.body.style.overflow='hidden';d.querySelector('.piso').onclick=()=>history.back();d.querySelector('.piso').focus({preventScroll:true})}
+function inside(i){const s=S[i],e=ep(s);panel(TZ+`<h2 id="dt">${g(s[2])}</h2><p>${g(s[3])}</p>${s[5]?`<p style="background:rgba(0,0,0,.3);border-radius:14px;padding:11px 14px;margin-top:14px;font-weight:700">${g(s[5])}</p>`:''}${e.map(row).join('')||`<p>${L[G].kl}</p>`}`,s[0])}
+function all(){panel(`<h2 id="dt">${L[G].olat}</h2>`+S.map(s=>ep(s).length?`<h3>${g(s[2])}</h3>`+ep(s).map(row).join(''):'').join(''),'#22305F')}
+let tl=-1;function luck(){const p=S.flatMap(s=>ep(s).filter(o=>!/panikos|agxos|aypnia|thymos|penthos|kourasi|themata|describe|filos|mazi/.test(o[1])&&o[0]!=='self').map(o=>[s,o]));let n;do n=Math.floor(Math.random()*p.length);while(n===tl&&p.length>1);tl=n;panel(TZ+`<h2 id="dt">${L[G].tyt}</h2>${row(p[n][1])}<button class="piso" id="allo" style="margin-top:22px">🎲 ${L[G].tyn}</button>`,p[n][0][0]);$('allo').onclick=luck}
+function route(){const h=location.hash.slice(1),k=$('skini');
+ if(/^s[0-7]$/.test(h))inside(+h[1]);else if(h==='oles')all();else if(h==='tyxi')luck();
+ else{$('dom').classList.remove('on');document.body.style.overflow='';k.classList.remove('mesa');k.style.transform='';if(last){last.focus({preventScroll:true});last=null}}}
+$('chorio').onclick=e=>{const b=e.target.closest('.spiti');if(!b)return;last=b;const i=b.dataset.i,r=b.getBoundingClientRect(),k=$('skini'),q=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(!q){k.style.transformOrigin=`${r.left+r.width/2}px ${r.top+scrollY+r.height*.86}px`;k.classList.add('mesa');k.style.transform='scale(5)'}
+ setTimeout(()=>{location.hash='s'+i},q?0:480)};
+$('ola').onclick=()=>location.hash='oles';$('tyxi').onclick=()=>location.hash='tyxi';
+$('glossa').onclick=()=>{G=G==='el'?'en':'el';mn.set('gl',G);draw();route()};
+function find(){const v=nrm($('lex').value.trim()),o=$('vrika');if(v.length<2){o.innerHTML='';return}
+ if(KIND.some(k=>v.includes(k))){o.innerHTML=`<a class="gr" style="background:#C93A22;color:#fff" href="https://next-2u.pages.dev/#krisi"><i>🛟</i><span><b>${L[G].kr}</b><small style="color:#fff">${L[G].krs}</small></span></a>`;return}
+ const STOP=['μου','σου','του','της','την','τον','δεν','για','και','μια','ενα','απο','στο','στη','που','ειναι','θελω','εχω','the','and','for','have','want','need','can','not'],ws=v.split(/[^a-zα-ω0-9]+/).filter(w=>w.length>2&&!STOP.includes(w)||w==='ai'||w==='qr'),res=[];
+ S.forEach(s=>ep(s).forEach(x=>{const ks=x[4].split(' '),t=nrm(x[2].join(' ')+' '+A[x[0]][1]+' '+(EN[x[0]]||'')).split(/[^a-zα-ω0-9]+/);let n=0;ws.forEach(w=>{if(ks.some(k=>k.length>1&&(w.startsWith(k)||(w.length>3&&k.startsWith(w)))))n+=3;else if(w.length>3&&t.some(y=>y.length>3&&y.startsWith(w.slice(0,5))))n+=1});if(n)res.push([n,x])}));
+ res.sort((a,b)=>b[0]-a[0]);o.innerHTML=res.length?res.slice(0,3).map(r=>row(r[1])).join(''):`<p>${L[G].no}</p>`}
+$('lex').oninput=find;
+$('steile').onclick=async()=>{const u=location.origin+location.pathname;try{if(navigator.share)await navigator.share({title:document.title,text:L[G].msg,url:u});else{await navigator.clipboard.writeText(L[G].msg+' '+u);$('steile').textContent='✓ '+L[G].cp;setTimeout(()=>$('steile').textContent=L[G].st,2000)}}catch(e){}};
+$('grapse').onclick=e=>{e.preventDefault();location.href='mailto:'+['cyp','11111'].join('')+'@'+['gmail','com'].join('.')+'?subject='+encodeURIComponent(G==='el'?'Το Χωριό':'The Village')+'&body='+encodeURIComponent(G==='el'?'Γεια σας κ. Χρίστο,\n\n':'Hello Christos,\n\n')};
+addEventListener('hashchange',route);addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash.length>1)history.back()});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{lofoi();stars()},150)});
+addEventListener('pageshow',e=>{if(e.persisted)route()});
+draw();route();document.fonts&&document.fonts.ready.then(lofoi);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+fetch('https://avli-mas.pages.dev/api/louketo',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(m=>{if(!m)return;const s=JSON.stringify(m);if(s!==JSON.stringify(KL)){KL=m;mn.set('kl',s);draw();if(location.hash!=='#tyxi')route()}}).catch(()=>{});
+</script>
+</body>
+</html>
