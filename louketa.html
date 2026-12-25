@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>Τα λουκέτα μου</title>
-<!-- Τα λουκέτα μου — έκδοση 3 (23-12-2026) · η συσκευή θυμάται -->
+<!-- Τα λουκέτα μου — έκδοση 4 (25-12-2026) · δέχεται ελληνικά γράμματα -->
 <meta name="theme-color" content="#1b2340">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -34,6 +34,8 @@ p{text-align:center;font-size:20px;line-height:1.4;margin:0 0 16px;color:#dfe4f5
 button:disabled{opacity:.5}
 button:focus-visible{outline:4px solid #ffd54f}
 #m{position:fixed;left:12px;right:12px;bottom:14px;margin:auto;max-width:600px;background:#ffd54f;color:#1b2340;font-size:20px;font-weight:700;text-align:center;padding:14px;border-radius:16px;display:none}
+/* 25-12-2026: κρυφά γράμματα χωρίς type=password, γιατί εκεί η Apple δεν αφήνει ελληνικά */
+.kr{-webkit-text-security:disc;text-security:disc}
 </style>
 </head>
 <body>
@@ -41,8 +43,8 @@ button:focus-visible{outline:4px solid #ffd54f}
 <h1>🔒 Τα λουκέτα μου</h1>
 <p id="p">Πάτα το κουμπί για να κλειδώσει. Πάτα το ξανά για να ανοίξει.</p>
 <form id="f"><input type="text" name="username" autocomplete="username" value="louketa" style="display:none">
-<label for="c1" id="t1">Ο κωδικός σου</label><input id="c1" type="password" autocomplete="current-password">
-<div id="d2" style="display:none"><label for="c2">Γράψ’ τον ξανά</label><input id="c2" type="password" autocomplete="new-password"></div>
+<label for="c1" id="t1">Ο κωδικός σου</label><input id="c1" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" class="kr">
+<div id="d2" style="display:none"><label for="c2">Γράψ’ τον ξανά</label><input id="c2" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" class="kr"></div>
 <label class="th"><input id="th" type="checkbox"> Να με θυμάται αυτή η συσκευή</label>
 <button type="submit" id="ok">Άνοιγμα</button><button type="button" class="d" id="dei">Δείξε τι γράφω</button><div id="x" role="alert"></div></form>
 <div id="l" style="display:none"></div>
@@ -79,16 +81,16 @@ function kleise(){ xexna(); $("xe").style.display="none"; token=""; $("l").style
   $("p").textContent="Περίμενε λίγο…";
   steile({ti:"state"}).then(function(j){ orise=!j.orismenos;
     $("p").textContent=orise?"Διάλεξε έναν δικό σου κωδικό, για παράδειγμα τρεις άσχετες λέξεις. Μην τον στείλεις σε κανέναν.":"Γράψε τον κωδικό σου για να δεις τα λουκέτα.";
-    $("t1").textContent=orise?"Νέος κωδικός (8 γράμματα και πάνω)":"Ο κωδικός σου"; $("c1").autocomplete=orise?"new-password":"current-password";
+    $("t1").textContent=orise?"Νέος κωδικός (8 γράμματα και πάνω)":"Ο κωδικός σου";
     $("d2").style.display=orise?"block":"none"; $("ok").textContent=orise?"Αποθήκευση":"Άνοιγμα"; $("f").style.display="block"; $("c1").focus();
   }).catch(function(e){ $("p").textContent=e&&e.error==="key"?"Ο σύνδεσμος δεν είναι σωστός. Άνοιξε ξανά τον προσωπικό σου σύνδεσμο.":"Δεν υπάρχει σύνδεση. Έλεγξε το ίντερνετ και άνοιξε ξανά τη σελίδα."; }); }
-$("dei").onclick=function(){ var d=$("c1").type==="password"; $("c1").type=$("c2").type=d?"text":"password"; this.textContent=d?"Κρύψε τι γράφω":"Δείξε τι γράφω"; };
+$("dei").onclick=function(){ var d=$("c1").className==="kr"; $("c1").className=$("c2").className=d?"":"kr"; this.textContent=d?"Κρύψε τι γράφω":"Δείξε τι γράφω"; };
 $("f").onsubmit=function(e){ e.preventDefault(); var c=$("c1").value.trim(),x=$("x"); x.textContent="";
   if(orise){ if(c.length<8){ x.textContent="Θέλει τουλάχιστον 8 γράμματα ή αριθμούς."; return; }
     if(c.replace(/\s/g,"")==="13541354"||c.replace(/\s/g,"")==="36583658"){ x.textContent="Διάλεξε κάτι πιο δύσκολο."; return; }
     if(c!==$("c2").value.trim()){ x.textContent="Οι δύο κωδικοί δεν είναι ίδιοι. Γράψ’ τους ξανά."; return; } }
   $("ok").disabled=true;
-  steile({ti:orise?"orise":"mpes",code:c,menei:$("th").checked}).then(function(j){ token=j.token; $("c1").value=$("c2").value=""; $("c1").type=$("c2").type="password"; $("dei").textContent="Δείξε τι γράφω"; menei=$("th").checked; if(menei) try{ localStorage.setItem(KT,token); }catch(e){ menei=false; } deixe(); })
+  steile({ti:orise?"orise":"mpes",code:c,menei:$("th").checked}).then(function(j){ token=j.token; $("c1").value=$("c2").value=""; $("c1").className=$("c2").className="kr"; $("dei").textContent="Δείξε τι γράφω"; menei=$("th").checked; if(menei) try{ localStorage.setItem(KT,token); }catch(e){ menei=false; } deixe(); })
   .catch(function(e){ var k=e&&e.error; if(k==="yparxei"||k==="oxi-orismenos"){ kleise(); return; }
     x.textContent=k==="kodikos"?"Λάθος κωδικός. "+(e.menoun===1?"Μένει 1 προσπάθεια.":"Μένουν "+e.menoun+" προσπάθειες."):k==="pafsi"?"Πολλές λάθος προσπάθειες. Δοκίμασε ξανά σε "+e.lepta+" λεπτά.":"Δεν έγινε. Έλεγξε το ίντερνετ και δοκίμασε ξανά."; $("c1").value=""; $("c1").focus(); })
   .then(function(){ $("ok").disabled=false; }); };
